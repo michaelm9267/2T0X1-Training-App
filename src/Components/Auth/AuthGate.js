@@ -8,9 +8,10 @@ import CfetpCenter from '../Cfetp/CfetpCenter';
 import AcronymTooltip from '../Glossary/AcronymTooltip';
 import './auth.css';
 
-// The app opens only for signed-in users on the instructor's allow-list. Trainee and instructor
-// work is mirrored to their account; a demo account (for showcasing the app) keeps work in this
-// browser only and starts fresh at each sign-in. The WAPS Study Tool and the CFETP / TTG trainer
+// The app opens for any signed-in user; anyone can create an account. The allow-list only marks
+// instructors and demo accounts, and everyone else is a trainee. Trainee and instructor work is
+// mirrored to their account. The Demo button (for showcasing the app) opens the full app without an
+// account: work stays in this browser only and is erased when the demo ends. The WAPS Study Tool and the CFETP / TTG trainer
 // guide are open to signed-out visitors (guest mode, or a link ending in #waps or #cfetp); what
 // they save stays in this browser.
 const ERRORS = {
@@ -20,6 +21,9 @@ const ERRORS = {
   'auth/invalid-email': 'Enter a valid email address.',
   'auth/too-many-requests': 'Too many attempts. Wait a few minutes and try again.',
   'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
+  'auth/email-already-in-use': 'An account with that email already exists. Sign in instead, or choose Forgot password.',
+  'auth/weak-password': 'Choose a password of at least 6 characters.',
+  'auth/operation-not-allowed': 'Account creation is turned off. Contact your instructor.',
   'auth/network-request-failed': 'No connection to the sign-in service. Check the network and try again.',
 };
 const ROLE_LABELS = { instructor: 'Instructor', trainee: 'Trainee', demo: 'Demo · work is not saved after sign-out' };
@@ -43,7 +47,7 @@ const GUEST_TOOLS = {
 };
 const guestFromHash = () => Object.keys(GUEST_TOOLS).find(id => GUEST_TOOLS[id].hash === window.location.hash) || null;
 
-function SignIn({ onGuest }) {
+function SignIn({ onGuest, onDemo }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -59,6 +63,10 @@ function SignIn({ onGuest }) {
       <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
       <button type="submit" className="auth-primary" disabled={busy}>Sign in</button>
       <button type="button" className="auth-link" disabled={busy} onClick={() => {
+        if (!email.trim() || !password) { setNotice({ error: true, text: 'Enter an email and a password, then choose Create account.' }); return; }
+        run(() => client.createAccount(email, password));
+      }}>Create account</button>
+      <button type="button" className="auth-link" disabled={busy} onClick={() => {
         if (!email.trim()) { setNotice({ error: true, text: 'Enter your email first, then choose Forgot password.' }); return; }
         run(async () => { await client.resetPassword(email); setNotice({ text: 'If that account exists, a password reset email is on its way.' }); });
       }}>Forgot password?</button>
@@ -69,9 +77,10 @@ function SignIn({ onGuest }) {
       Sign in with Google
     </button>
     {notice && <p className={notice.error ? 'auth-error' : 'auth-note'} role={notice.error ? 'alert' : 'status'}>{notice.text}</p>}
-    <p className="auth-fine">Accounts are issued by your instructor.</p>
+    <p className="auth-fine">New here? Enter your email and a password and choose Create account, or sign in with Google.</p>
     <div className="auth-divider"><span>no account?</span></div>
     <div className="auth-guest-options">
+      <button type="button" className="auth-guest" onClick={onDemo}>Try the full app as a demo (nothing is saved)</button>
       <button type="button" className="auth-guest" onClick={() => onGuest('waps')}>Study for WAPS without signing in</button>
       <button type="button" className="auth-guest" onClick={() => onGuest('cfetp')}>Open the CFETP / TTG trainer guide without signing in</button>
     </div>
@@ -106,6 +115,17 @@ export default function AuthGate({ children }) {
     window.history.replaceState(null, '', tool ? GUEST_TOOLS[tool].hash : window.location.pathname + window.location.search);
   };
   const guestView = tool => <Guest tool={tool} onSwitch={setGuestMode} onSignIn={() => setGuestMode(null)} />;
+  const [demo, setDemo] = useState(false);
+  const startDemo = () => {
+    // Start from a clean slate so a demo never shows a previous visitor's work.
+    clearLocal(); claimLocal('demo');
+    setCurrentUser('Demo');
+    setDemo(true);
+  };
+  const endDemo = () => {
+    clearLocal();
+    window.location.reload();
+  };
   const sync = useRef(null);
   const [syncError, setSyncError] = useState('');
 
@@ -125,8 +145,7 @@ export default function AuthGate({ children }) {
       try {
         const entry = await client.allowlistEntry(user.email);
         if (!isCurrent()) return;
-        if (!entry) {setState({phase: 'denied', user}); return;}
-        const role = entry.role || 'trainee';
+        const role = entry?.role || 'trainee';
         if (role === 'demo') claimLocal(user.uid);
         else {
           await hydrate({uid: user.uid, readCourse: client.readCourse, isCurrent});
@@ -137,7 +156,7 @@ export default function AuthGate({ children }) {
             onSuccess: () => {if (isCurrent()) setSyncError('');}});
           try {const waps = JSON.parse(localStorage.getItem('waps-progress-e5')); if (waps) sync.current.handleSave('waps', waps);} catch { /* no valid browser WAPS snapshot */ }
         }
-        const name = String(entry.name || user.displayName || user.email).trim();
+        const name = String(entry?.name || user.displayName || user.email).trim();
         setCurrentUser(role === 'demo' ? 'Demo' : name);
         setState({phase: 'ready', user, role, name});
       } catch (error) {
@@ -181,14 +200,19 @@ export default function AuthGate({ children }) {
     window.location.reload();
   }
 
+  if (demo) return <>
+    <div className="auth-account-bar">
+      <span><strong>Demo</strong> · work is not saved after the demo ends</span>
+      <button type="button" onClick={endDemo}>End demo</button>
+    </div>
+    {children}
+  </>;
   if (!online && state.phase !== 'ready') return guestView(guest || 'waps');
   if (state.phase === 'loading' || state.phase === 'checking') return <Shell><p className="auth-note" role="status">Signing in…</p></Shell>;
-  if (state.phase === 'signedOut') return guest ? guestView(guest) : <SignIn onGuest={setGuestMode} />;
+  if (state.phase === 'signedOut') return guest ? guestView(guest) : <SignIn onGuest={setGuestMode} onDemo={startDemo} />;
   if (state.phase === 'signingOut') return <Shell><p className="auth-note" role="status">Saving your work and signing out…</p></Shell>;
-  if (state.phase === 'denied' || state.phase === 'error') return <Shell>
-    <p className="auth-error" role="alert">{state.phase === 'denied'
-      ? `${state.user.email} is not on the approved list for Transit IQ. Ask your instructor to add you.`
-      : 'Your saved work could not be loaded. Check the connection and sign in again.'}</p>
+  if (state.phase === 'error') return <Shell>
+    <p className="auth-error" role="alert">Your saved work could not be loaded. Check the connection and sign in again.</p>
     <button type="button" className="auth-primary" onClick={() => client.signOut()}>Sign out</button>
   </Shell>;
   return <>

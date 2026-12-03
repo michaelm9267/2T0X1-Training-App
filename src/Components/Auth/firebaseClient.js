@@ -1,8 +1,8 @@
 import {splitPayload, joinPayload} from './wapsPayload';
 import { initializeApp } from 'firebase/app';
 import {
-  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect,
-  GoogleAuthProvider, sendPasswordResetEmail, signOut as firebaseSignOut,
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  sendEmailVerification, signInWithPopup, signInWithRedirect, GoogleAuthProvider, sendPasswordResetEmail, signOut as firebaseSignOut,
 } from 'firebase/auth';
 import { getFirestore, doc, getDoc, setDoc, writeBatch } from 'firebase/firestore';
 
@@ -24,6 +24,13 @@ const db = getFirestore(app);
 
 export const onAuth = (callback) => onAuthStateChanged(auth, callback);
 export const signInEmail = (email, password) => signInWithEmailAndPassword(auth, email.trim(), password);
+// Anyone can create an email/password account; a verification email is sent so the address can
+// later count as verified (the rules require that for instructor access).
+export async function createAccount(email, password) {
+  const {user} = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  sendEmailVerification(user).catch(() => {});
+  return user;
+}
 export const resetPassword = (email) => sendPasswordResetEmail(auth, email.trim());
 export const signOut = () => firebaseSignOut(auth);
 
@@ -39,7 +46,7 @@ export async function signInGoogle() {
   }
 }
 
-// allowlist/{email} → { role: "trainee" | "instructor" | "demo" }, or null when not listed.
+// allowlist/{email} → { role: "trainee" | "instructor" | "demo" }, or null when not listed (a trainee).
 export async function allowlistEntry(email) {
   const snap = await getDoc(doc(db, 'allowlist', String(email || '').toLowerCase()));
   return snap.exists() ? snap.data() : null;
