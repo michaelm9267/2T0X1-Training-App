@@ -1,8 +1,9 @@
 rules_version = '2';
 
-// Transit IQ: only people on the instructor-maintained allow-list can use the database.
+// Transit IQ: anyone with an account can sign in and save their own work.
 // allowlist/{email}: document ID is the lowercase email; field role is "trainee", "instructor" or "demo".
-// Trainees read and write only their own data; instructors can also read every trainee's data.
+// The allow-list is now only for special roles: instructors (who can read every trainee's data)
+// and demo accounts (shared, so they never save to the cloud). Everyone else is a trainee.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
@@ -14,18 +15,20 @@ service cloud.firestore {
     function entry() {
       return /databases/$(database)/documents/allowlist/$(email());
     }
-    function allowed() {
-      return signedIn() && exists(entry());
+    function listedAs(role) {
+      return exists(entry()) && get(entry()).data.role == role;
     }
+    // Sign-up is open, so someone could register an instructor's address before the instructor does.
+    // Instructor access therefore also requires a verified email (Google sign-in is always verified).
     function instructor() {
-      return allowed() && get(entry()).data.role == 'instructor';
+      return signedIn() && request.auth.token.email_verified == true && listedAs('instructor');
     }
     function owner(uid) {
-      return allowed() && request.auth.uid == uid;
+      return signedIn() && request.auth.uid == uid;
     }
     // Demo (showcase) accounts are shared, so they never save to the cloud.
     function writer(uid) {
-      return owner(uid) && get(entry()).data.role in ['trainee', 'instructor'];
+      return owner(uid) && !listedAs('demo');
     }
 
     // Managed only in the Firebase console. A user may read their own entry (to learn their role);

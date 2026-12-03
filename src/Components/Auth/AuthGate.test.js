@@ -9,6 +9,7 @@ jest.mock('./firebaseClient', () => ({
   onAuth: jest.fn(),
   signInEmail: jest.fn(),
   signInGoogle: jest.fn(),
+  createAccount: jest.fn(),
   resetPassword: jest.fn(),
   signOut: jest.fn(),
   allowlistEntry: jest.fn(),
@@ -52,12 +53,37 @@ test('a wrong password shows a plain message', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('Email or password is incorrect.');
 });
 
-test('a signed-in user who is not on the allow-list is turned away', async () => {
+test('anyone can create an account from the sign-in screen', async () => {
+  client.createAccount.mockResolvedValue({});
+  render(<AuthGate><p>Training app</p></AuthGate>);
+  await waitFor(() => authCallback(null));
+  userEvent.click(await screen.findByRole('button', { name: 'Create account' }));
+  expect(screen.getByRole('alert')).toHaveTextContent('Enter an email and a password');
+  expect(client.createAccount).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new@example.com' } });
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secret1' } });
+  userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+  expect(client.createAccount).toHaveBeenCalledWith('new@example.com', 'secret1');
+});
+
+test('an existing email gets a plain message instead of a new account', async () => {
+  client.createAccount.mockRejectedValueOnce({ code: 'auth/email-already-in-use' });
+  render(<AuthGate><p>Training app</p></AuthGate>);
+  await waitFor(() => authCallback(null));
+  fireEvent.change(await screen.findByLabelText('Email'), { target: { value: 'a@b.co' } });
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secret1' } });
+  userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('An account with that email already exists.');
+});
+
+test('a signed-in user who is not on the allow-list gets the app as a trainee with cloud saving', async () => {
   client.allowlistEntry.mockResolvedValue(null);
   render(<AuthGate><p>Training app</p></AuthGate>);
   await waitFor(() => signedIn('stranger@example.com'));
-  expect(await screen.findByRole('alert')).toHaveTextContent('stranger@example.com is not on the approved list');
-  expect(screen.queryByText('Training app')).not.toBeInTheDocument();
+  expect(await screen.findByText('Training app')).toBeInTheDocument();
+  expect(screen.getByText(/Signed in as/)).toHaveTextContent('Signed in as T · Trainee');
+  expect(client.readCourse).toHaveBeenCalled();
+  expect(client.touchProfile).toHaveBeenCalledWith('u1', expect.objectContaining({ role: 'trainee' }));
 });
 
 test('an approved trainee gets the app, their cloud work restored, and saves mirrored', async () => {
@@ -84,6 +110,21 @@ test('the demo account opens the app without cloud saving', async () => {
   await waitFor(() => signedIn('demo@example.com'));
   expect(await screen.findByText(/Demo · work is not saved/)).toBeInTheDocument();
   expect(client.readCourse).not.toHaveBeenCalled();
+  publishSave('cdf', { mode: 'guided' });
+  document.dispatchEvent(new Event('visibilitychange'));
+  expect(client.writeCourse).not.toHaveBeenCalled();
+});
+
+test('the Demo button opens the full app without an account or cloud saving', async () => {
+  window.localStorage.setItem('outbound-trainer-session', JSON.stringify({ stepId: 'previous visitor' }));
+  render(<AuthGate><p>Training app</p></AuthGate>);
+  await waitFor(() => authCallback(null));
+  userEvent.click(await screen.findByRole('button', { name: 'Try the full app as a demo (nothing is saved)' }));
+  expect(screen.getByText('Training app')).toBeInTheDocument();
+  expect(screen.getByText(/work is not saved after the demo ends/)).toBeInTheDocument();
+  expect(cmosUser()).toBe('DEMO');
+  expect(window.localStorage.getItem('outbound-trainer-session')).toBeNull();
+  expect(client.allowlistEntry).not.toHaveBeenCalled();
   publishSave('cdf', { mode: 'guided' });
   document.dispatchEvent(new Event('visibilitychange'));
   expect(client.writeCourse).not.toHaveBeenCalled();
