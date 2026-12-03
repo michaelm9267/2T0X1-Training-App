@@ -3,7 +3,8 @@ rules_version = '2';
 // Transit IQ: anyone with an account can sign in and save their own work.
 // allowlist/{email}: document ID is the lowercase email; field role is "trainee", "instructor" or "demo".
 // The allow-list is now only for special roles: instructors (who can read every trainee's data)
-// and demo accounts (shared, so they never save to the cloud). Everyone else is a trainee.
+// and any legacy shared demo login (which never saves to the cloud). Everyone else is a trainee.
+// The app's Demo button needs no account: it runs in the browser and never reaches Firestore.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
@@ -26,7 +27,7 @@ service cloud.firestore {
     function owner(uid) {
       return signedIn() && request.auth.uid == uid;
     }
-    // Demo (showcase) accounts are shared, so they never save to the cloud.
+    // A shared login listed as demo never saves to the cloud.
     function writer(uid) {
       return owner(uid) && !listedAs('demo');
     }

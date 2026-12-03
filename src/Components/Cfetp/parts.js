@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { CHECKED, STATUS_LABELS, publicationStatus } from './publications';
 
+const noteText = status => (status.note ? ` ${status.note}` : '');
+
 // Pieces shared by the CFETP views and the training walkthrough.
 
 // The current system of record for training records. The CFETP says only "the authorized system".
@@ -19,13 +21,14 @@ export function SourceLink({ status }) {
   return status?.url ? <a className="cfetp-source-link" href={status.url} target="_blank" rel="noreferrer">Open source</a> : null;
 }
 
-// A cited publication, flagged when it has been replaced, misprinted, or needs confirming, with a
-// link to the current edition where one is known.
+// A cited publication with a link to the current edition where one is known. A replaced
+// publication is shown under its new name; a misprint or one to confirm is flagged.
 export function PubRef({ text }) {
   const status = publicationStatus(text);
   if (!status) return <>{text}</>;
   if (status.status === 'current') return <>{text} <SourceLink status={status} /></>;
-  return <>{text} <span className={`cfetp-badge cfetp-pub-${status.status}`}>{STATUS_LABELS[status.status]}</span> <span className="cfetp-pub-note">Now: {status.current}. {status.note}</span> <SourceLink status={status} /></>;
+  if (status.status === 'replaced') return <>{status.current}{status.note && <span className="cfetp-pub-note">{noteText(status)}</span>} <SourceLink status={status} /></>;
+  return <>{text} <span className={`cfetp-badge cfetp-pub-${status.status}`}>{STATUS_LABELS[status.status]}</span> <span className="cfetp-pub-note">Now: {status.current}.{noteText(status)}</span> <SourceLink status={status} /></>;
 }
 
 // The publication changes that affect a set of citations, once each.
@@ -43,7 +46,9 @@ export function PubUpdates({ texts }) {
   if (!updates.length) return null;
   return <div className="cfetp-callout-text" role="note" aria-label="Publication updates">
     <strong>Publication updates (checked {CHECKED}):</strong>
-    <ul>{updates.map(({ text, status }) => <li key={status.current}><span className={`cfetp-badge cfetp-pub-${status.status}`}>{STATUS_LABELS[status.status]}</span> {text}: now {status.current}. {status.note} <SourceLink status={status} /></li>)}</ul>
+    <ul>{updates.map(({ text, status }) => <li key={status.current}>{status.status === 'replaced'
+      ? <>Where the TTG cites {text}, use {status.current}.{noteText(status)}</>
+      : <><span className={`cfetp-badge cfetp-pub-${status.status}`}>{STATUS_LABELS[status.status]}</span> {text}: now {status.current}.{noteText(status)}</>} <SourceLink status={status} /></li>)}</ul>
   </div>;
 }
 

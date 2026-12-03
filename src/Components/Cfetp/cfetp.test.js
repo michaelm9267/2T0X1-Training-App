@@ -4,7 +4,7 @@ import App from '../../App';
 import { utcLevels } from './stsData';
 import { allReferences, allTasks, allTtgs, buildWorksheet, coreLevels, explainTask, filterTasks, lessonsForTask, taskById, ttgByNumber, ttgsForTask } from './cfetpLogic';
 import { STEP_OWNERS, buildPlan, referenceGuideFor, isHandsOn, nextLevelFor, startingPoint, stepOwners, stepTexts, teachingFor, trainingPlanFor } from './teaching';
-import { publicationStatus } from './publications';
+import { displayName, publicationStatus } from './publications';
 import { SCENARIOS, scenariosFor } from './scenarios';
 import { REFERENCE_GUIDE, REFERENCE_POINTS } from './referenceGuide';
 import { continueTraining } from './progress';
@@ -259,11 +259,17 @@ test('every task without a TTG has a reference to teach it from', () => {
   // Where the publication was read, the guide carries the points themselves, each with its source.
   Object.entries(REFERENCE_POINTS).forEach(([id, blocks]) => {
     expect(referenceGuideFor(id)).not.toBeNull();
-    blocks.forEach(block => { expect(block.source).toMatch(/AFH 33-337.*(Chapter|page)/); expect(block.items.length).toBeGreaterThan(0); });
+    blocks.forEach(block => { expect(block.source).toMatch(/(AFH 33-337|DAFMAN 36-2689).*(Chapter|page)/); expect(block.items.length).toBeGreaterThan(0); });
   });
   expect(Object.keys(REFERENCE_POINTS).length).toBeGreaterThanOrEqual(20);
   expect(referenceGuideFor('2.1.1.2').points[0].items.map(item => item.split(':')[0])).toEqual(['Focused', 'Organized', 'Clear', 'Understanding', 'Supported']);
   expect(trainingPlanFor('5.3.1.1').guide).toBeNull();
+  // DAFMAN 36-2689 points cover the 1.2 Training tasks that cite it first (it says nothing
+  // specific about sharing best practices, 1.2.4.3).
+  Object.entries(REFERENCE_GUIDE).filter(([id, [keys]]) => keys[0] === 'DAFMAN 36-2689' && id !== '1.2.4.3').forEach(([id]) => {
+    expect([id, REFERENCE_POINTS[id]?.[0].source]).toEqual([id, expect.stringMatching(/^DAFMAN 36-2689.*para.*page/)]);
+  });
+  expect(referenceGuideFor('1.2.2.8').points[0].items[0]).toMatch(/100 percent task coverage/);
 });
 
 test('a task without a TTG explains where the rule lives', () => {
@@ -312,6 +318,8 @@ test('publication checks flag replaced, misprinted, and current references', () 
   expect(publicationStatus('see AFI20-110 para 6.2').status).toBe('replaced');
   expect(publicationStatus('DAFI31-160, Mortuary Affairs Program').status).toBe('wrong');
   expect(publicationStatus('JP 5-0, Joint Planning')).toBeNull();
+  expect(displayName('AFI 24-602V4, Personal Property')).toBe('DAFI 24-602V4, Personal Property Moving and Storage, 2 June 2026');
+  expect(displayName('DODI 4516.16, Use of GSA Contracts')).toBe('DODI 4516.16, Use of GSA Contracts');
   expect(publicationStatus('DAFI31-160').url).toMatch(/dafi34-160\.pdf$/);
   expect(publicationStatus('DTR Part III, Appendix P, Center of Balance').url).toMatch(/dtrp3\.cfm$/);
   // TTG 29's human remains steps print the mortuary affairs instruction as 31-160.
@@ -325,6 +333,16 @@ test('the trainer guide lists every STS reference with its status', () => {
   userEvent.type(within(list).getByRole('searchbox', { name: 'Search references' }), '4516');
   expect(within(list).getByText('DODI 4516.16, Use of GSA Contracts for Air Passenger Transportation Services (GSA City Pair Program) for Attendance at Inactive Duty (IDT) Assemblies')).toBeInTheDocument();
   expect(within(list).getByText('Number error')).toBeInTheDocument();
+  // A replaced publication is listed under its new name, with no "Replaced" or "Current" labels.
+  userEvent.clear(within(list).getByRole('searchbox', { name: 'Search references' }));
+  userEvent.type(within(list).getByRole('searchbox', { name: 'Search references' }), '51-110');
+  expect(within(list).getByRole('cell', { name: 'DAFI 51-110, Professional Responsibility Program, 12 January 2026' })).toBeInTheDocument();
+  expect(within(list).queryByText(/^AFI 51-110/)).not.toBeInTheDocument();
+  userEvent.clear(within(list).getByRole('searchbox', { name: 'Search references' }));
+  expect(within(list).queryByText('Replaced')).not.toBeInTheDocument();
+  expect(within(list).queryByText('Current')).not.toBeInTheDocument();
+  // The STS lists AFI 38-401 twice; both now name DAFI 38-401, so they are one row.
+  expect(within(list).getAllByRole('cell', { name: /^DAFI 38-401/ })).toHaveLength(1);
 });
 
 test('the trainer guide explains the STS markings', () => {

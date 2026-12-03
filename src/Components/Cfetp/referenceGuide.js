@@ -199,6 +199,10 @@ export const REFERENCE_GUIDE = {
   '6.3.4.2': [['Installation Deployment Plan', 'DAFI 10-403'], 'The Installation Deployment Officer (IDO) role in your Installation Deployment Plan and DAFI 10-403'],
 };
 
+// DAFMAN 36-2689 paragraph and page numbers are from the 31 March 2023 edition. It names the
+// DAF Form 623A "or electronic equivalent"; for 2T0X1 that is TBA 2.0.
+const TP = 'DAFMAN 36-2689, Training Program, 31 March 2023';
+
 // The points to teach for a task, quoted or closely restated from the publication itself. Only
 // tasks whose source was read are listed; `source` names the edition and pages.
 export const REFERENCE_POINTS = {
@@ -422,6 +426,248 @@ export const REFERENCE_POINTS = {
     { source: 'AFH 33-337, The Tongue and Quill, 27 May 2015 (Change 1), Chapter 11, pages 125-126', heading: 'Confirm you understood', ordered: false, items: [
       'Repeat the content back, paraphrase it in your own words, ask for specifics, or ask for an example.',
       'Use the gap between speaking and thinking speed to summarize what you are hearing.',
+    ] },
+  ],
+
+  // 1.2 Training, from DAFMAN 36-2689
+  '1.2.1.1': [
+    { source: `${TP}, paras 5.2.10.6 and 5.2.11.4, pages 41-42`, heading: 'Brief the results, not just the score', ordered: false, items: [
+      'After an evaluation, brief the trainee and supervisor on the results.',
+      "Name the trainee's strengths and the areas needing improvement.",
+      'Document substandard performance in the training record (TBA 2.0).',
+    ] },
+    { source: `${TP}, para 5.2.9.21.3, page 41`, heading: 'What training feedback covers', ordered: false, items: [
+      'Training-related counseling: strengths, weaknesses, attitude, areas to improve, the means to improve, and corrective action if required.',
+      'Do not document disciplinary actions or behavioral counseling in the training record (T-1).',
+    ] },
+  ],
+  '1.2.1.2': [
+    { source: `${TP}, paras 5.2.7.17.1 and 5.2.10, pages 35 and 41`, heading: 'Who trains', ordered: false, items: [
+      'The trainer and supervisor may be the same person, or the supervisor may assign someone else.',
+      'A trainer is recommended by their supervisor, is qualified to perform the task being trained, and has completed the AF Training Course (AFTC).',
+      'Trainers are selected for their experience and their ability to instruct. Put trainer and trainee on the same crew or shift unless the mission dictates otherwise.',
+    ] },
+    { source: `${TP}, paras 5.2.10.3-5.2.10.6, page 41`, heading: 'Trainer responsibilities', ordered: true, items: [
+      'Plan, conduct, and document training.',
+      'Prepare and use teaching outlines or task breakdowns, as necessary.',
+      'Develop evaluation tools (an equally qualified third party may evaluate).',
+      'Record task qualification when the trainee performs the task to required standards.',
+      'Brief the trainee and supervisor on the evaluation results.',
+    ] },
+    { source: `${TP}, para 5.3.3.2, pages 44-45`, heading: 'The standard: Go', ordered: false, items: [
+      'Go means the trainee can perform the task without assistance and meets local demands for accuracy, timeliness, and correct use of procedures.',
+      'Go equates to 3c on the STS proficiency code key: can do all parts of the task, needs only a spot check, and knows why and when each step is needed.',
+    ] },
+  ],
+  '1.2.1.3': [
+    { source: `${TP}, para 5.1.4, page 27`, heading: 'The three training components', ordered: true, items: [
+      'Job knowledge: CDCs. When no CDC is available, the trainee studies the technical references the supervisor and CFETP identify.',
+      'Job proficiency: hands-on training on the job, in the tasks the work center performs.',
+      'Job experience: gained during and after upgrade training, to build confidence and competence.',
+    ] },
+    { source: `${TP}, paras 5.2.9.2, 5.2.9.5, 5.3.3.3.1, and 5.4.5, pages 39, 46, and 48`, heading: 'Resources to train from', ordered: false, items: [
+      'Use the current CFETP and supplemental publications to manage work center and individual training (T-2).',
+      'Use the DAF Form 1098 and Qualification Training Packages where they apply.',
+      'Support CDC task knowledge with training from the CFETP references.',
+      'Where no CDC is available, knowledge training is mandatory: define evaluation criteria for each career knowledge item and document it in the journal (DAF Form 623A or TBA 2.0).',
+    ] },
+  ],
+  '1.2.1.4': [
+    { source: `${TP}, paras 5.2.9.18 and 5.3.2, pages 40 and 43`, heading: 'What goes in the record', ordered: false, items: [
+      'Use Part 2 of the current CFETP (or the electronic equivalent) to identify and certify duty position qualification and skill-level upgrade requirements.',
+      'An electronic record must meet the same documentation requirements as paper: dates and initials of the trainee, trainer, and task certifier.',
+      'Supervisors ensure all documentation is accurate and comprehensive (T-1).',
+    ] },
+    { source: `${TP}, paras 5.3.3.10 and 5.3.3.11, page 48`, heading: 'Active and archived tasks', ordered: false, items: [
+      'Active tasks are the ones the duty position needs; they are trained, signed off, and expected to be performed.',
+      "If a task is or could be required in the current duty position, keep it active on the master training list and the member's individual training plan.",
+      'Archive tasks the member was qualified on but no longer needs, to keep the history. A task does not have to be unarchived for a qualified member to conduct training on it.',
+    ] },
+  ],
+  '1.2.1.5': [
+    { source: `${TP}, para 5.2.9.21, page 41`, heading: 'Document progress at least monthly (T-2)', ordered: false, items: [
+      'CDC and task progression: volume issue and completion, comprehensive review, and end-of-course score.',
+      'Task certification, decertification, and recertification.',
+      'Training-related counseling: strengths, weaknesses, attitude, areas to improve, means to improve, and corrective action.',
+    ] },
+    { source: `${TP}, paras 5.2.9.12, 5.2.9.13, and 5.2.8.30, pages 38 and 40`, heading: 'When progress slips', ordered: false, items: [
+      'Document every interruption to training (leave, hospitalization, TDY).',
+      'Schedule supervised training sessions when the trainee has difficulty, shown by unsatisfactory scores or task decertification, and document them.',
+      'At the 24th month of upgrade training, and every 90 days after until upgrade or withdrawal, the UTM holds a progress review with the supervisor and trainee.',
+    ] },
+  ],
+  '1.2.1.6': [
+    { source: `${TP}, paras 3.2.1 and 5.1.3, pages 10-11 and 27`, heading: 'The CFETP is the road map', ordered: false, items: [
+      'The CFETP is the primary document for life-cycle education and training requirements and the road map for career progression.',
+      'Use it to plan, conduct, evaluate, and document training.',
+      "Supervisors explain how training relates to career progression and help the trainee toward long-range career goals, not only this month's tasks.",
+    ] },
+    { source: `${TP}, para 3.3.2, pages 11-12`, heading: 'What each skill level requires', ordered: false, items: [
+      '3-level: complete the initial skills course.',
+      '5-level: CDCs (if applicable), time in training (if set by the CFM), mandatory core tasks, supervisor recommendation, and commander approval.',
+      '7-level: at least SSgt; CDCs (if applicable), time in training, the 7-level craftsman course (if applicable), mandatory core tasks, supervisor recommendation, and commander approval.',
+      '9-level: at least SMSgt, AFECD and CFETP requirements, supervisor recommendation, and commander approval.',
+      'Core tasks not applicable or available at home station are not required for upgrade; document them with justification in the journal.',
+    ] },
+  ],
+  '1.2.2.1': [
+    { source: `${TP}, para 5.2.8.25, page 37`, heading: 'When upgrade training starts', ordered: false, items: [
+      '3-level: awarded as of the technical school graduation date, unless the CFETP says otherwise.',
+      '5-level upgrade: entered as of the date arrived station (ARC: on return from technical training).',
+      '7-level upgrade: E-5 selectees enter on 1 September; out-of-cycle selectees on the first day of the following month; STEP promotees on the date of promotion to E-5.',
+    ] },
+    { source: `${TP}, paras 5.4.3, 5.2.8.30, 5.2.8.32.6, and 5.2.7.15, pages 35, 38-39, and 48`, heading: 'Timelines to check against', ordered: false, items: [
+      'CDC enrollment within 45 calendar days of in-processing (60 for overseas units).',
+      'Upgrade training beyond 24 months is reported as excessive; a progress review is due at month 24 and every 90 days after.',
+      'The commander withdraws trainees who fail to progress and takes administrative action within 3 months.',
+    ] },
+  ],
+  '1.2.2.2': [
+    { source: `${TP}, paras 5.2.9.12 and 5.2.9.21.3, pages 40-41`, heading: 'Closing a training deficit', ordered: true, items: [
+      'Spot it: unsatisfactory scores, slow CDC progress, or a decertified task.',
+      'Schedule and conduct supervised training sessions.',
+      'Document the weakness, the area to improve, the means to improve, and any corrective action in the journal.',
+    ] },
+    { source: `${TP}, para 5.2.9.11, page 40`, heading: 'Deficits from formal training', ordered: false, items: [
+      'Evaluate formal course graduates to check training effectiveness.',
+      "Report deficiencies through the customer service information line in the CFETP, and document them in the graduate's journal.",
+    ] },
+  ],
+  '1.2.2.3': [
+    { source: `${TP}, para 5.3.3.2 and Table 5.1, pages 44-45`, heading: 'Evaluate to the Go standard', ordered: false, items: [
+      'Go: the trainee performs the task without assistance, accurately, on time for local demands, using the correct procedures.',
+      'Go equates to 3c: can do all parts of the task with only a spot check, and can say why and when each step is needed.',
+    ] },
+    { source: `${TP}, para 5.2.11, page 42`, heading: 'Task certifiers (where the CFM requires them)', ordered: false, items: [
+      'A certifier is at least an E-5 and capable of evaluating the task (T-1), and is someone other than the trainer unless an exception applies.',
+      'Use established evaluation tools to judge the trainee and the training program.',
+      'Brief the trainee, supervisor, and trainer on the results: strengths and areas needing improvement, documented in the record.',
+    ] },
+    { source: `${TP}, paras 5.3.3.6 and 5.2.12.7, pages 43 and 47`, heading: 'Recording it', ordered: false, items: [
+      'The DAF Form 803 records up to six task evaluations, used when a certification needs validating or the commander directs it.',
+      'The trainee acknowledges task qualification; that sign-off makes them accountable for performing the task (T-1).',
+    ] },
+  ],
+  '1.2.2.4': [
+    { source: `${TP}, paras 5.2.9.19, 5.2.8.16, and 5.2.8.17, pages 36 and 41`, heading: 'Finding training events', ordered: false, items: [
+      'Screen formal and distance learning requirements annually, based on mission needs, trainee qualifications, gaps in training capability, new equipment, and turnover.',
+      'The UTM identifies training resources, coordinates with other units and training providers, and helps screen and prioritize annual and out-of-cycle requests, including supplemental training.',
+    ] },
+    { source: `${TP}, para 4.3.1, page 14`, heading: 'Where formal courses are listed', ordered: false, items: [
+      'The Education and Training Course Announcements (ETCA), reached through the AF Portal, lists formal and ancillary courses with reporting instructions and funding information.',
+    ] },
+  ],
+  '1.2.2.5': [
+    { source: `${TP}, para 5.3.3.5, page 47`, heading: 'The DAF Form 797', ordered: false, items: [
+      'The 797 continues CFETP Part 2. It defines locally assigned duty position and deployment UTC requirements that Part 2 does not include.',
+      'Keep a master copy with the work center master task list; place the 797 in the records of each person who performs that duty.',
+      'If you build one all-inclusive 797 for the work center, circle only the tasks that apply to each individual.',
+    ] },
+    { source: `${TP}, paras 3.3.2.2 and 5.2.9.3.2, pages 12 and 39`, heading: 'Local tasks', ordered: false, items: [
+      'Supervisors may identify and standardize local tasks for upgrade.',
+      'Locally developed tasks on a 797 go on the master task list.',
+    ] },
+  ],
+  '1.2.2.6': [
+    { source: `${TP}, paras 5.2.9.11 and 5.3.3.3.2, pages 40 and 46`, heading: 'The initial evaluation, within 60 calendar days (120 for ARC)', ordered: true, items: [
+      'Review every previously certified task against the work center master task list.',
+      'Identify the tasks the new duty position needs and remove those that do not apply. Do not remove the initials and dates of previously certified tasks.',
+      'Confirm the member is still qualified on certified tasks. Where they are not, train and recertify.',
+      'For a formal course graduate, check the training worked and report deficiencies through the CFETP customer service line.',
+      'Record the initial evaluation in the journal and keep it until PCS or PCA.',
+    ] },
+    { source: `${TP}, paras 5.2.8.8 and 5.2.8.10, page 36`, heading: "The UTM's part", ordered: false, items: [
+      'The UTM interviews newly assigned members within 30 calendar days to set training status and CDC enrollment.',
+      'Trainees entering upgrade training for the first time get a UTM trainee orientation within 60 calendar days of assignment.',
+    ] },
+  ],
+  '1.2.2.7': [
+    { source: `${TP}, paras 5.2.9.19, 5.2.9.4, and 5.2.7.12, pages 34, 39, and 41`, heading: 'Projecting training requirements', ordered: false, items: [
+      'Screen formal and distance learning requirements annually against work center mission requirements, trainee qualifications, gaps in training capability, new equipment, and personnel turnover.',
+      'Plan and schedule training around operational and deployment requirements, the people assigned, and equipment availability.',
+      'Integrate training with day-to-day operations, allowing for trainer and equipment availability and training opportunities.',
+    ] },
+  ],
+  '1.2.2.8': [
+    { source: `${TP}, paras 5.2.9.3 and 5.2.7.18, pages 35 and 39`, heading: 'One master task list per work center', ordered: false, items: [
+      'It must give 100 percent task coverage of the duty position requirements, and is reviewed annually.',
+      'At a minimum: all CFETP or JQS day-to-day duty position tasks, core tasks, contingency tasks, Cross Utilization Training tasks, and additional duties the work center performs.',
+      'Add locally developed tasks from the DAF Form 797.',
+      'Identify duty position qualification tasks, deployment UTC tasks, and skill-level upgrade requirements.',
+      'Core tasks not applicable or available at home station are not required for upgrade.',
+    ] },
+  ],
+  '1.2.2.9': [
+    { source: `${TP}, paras 5.3.3.7 and 5.2.9.5, pages 39 and 47-48`, heading: 'Recurring and special certification', ordered: false, items: [
+      'Use the DAF Form 1098 for tasks that need recurring training or evaluation, or special certification.',
+      'For tasks requiring certification, it stays in the record until superseded or no longer required (T-1).',
+    ] },
+    { source: `${TP}, para 5.3.3.3.2.5, page 47`, heading: 'Decertify when proficiency is lost', ordered: true, items: [
+      'When a member is unqualified on a previously certified task for their duty position, remove the certification (delete it in TBA 2.0).',
+      'Enter the reason for decertification in the journal.',
+      'Retrain, then recertify.',
+    ] },
+  ],
+  '1.2.3.1': [
+    { source: `${TP}, paras 5.2.9.20, 5.2.8.16, 5.2.7.14, and 5.2.8.32.8, pages 35-36, 39, and 41`, heading: 'Getting training resources', ordered: false, items: [
+      'Supervisors recommend training improvements to the UTM and commander.',
+      'The UTM identifies training resources and coordinates training with other units and providers.',
+      'The commander budgets and allocates resources to support training.',
+      'Capability issues, such as too few trainers for the trainees or an equipment shortage, are part of the monthly training metrics brief, so raise them.',
+    ] },
+  ],
+  '1.2.3.2': [
+    { source: `${TP}, paras 5.2.9.10 and 5.2.9.20, pages 40-41`, heading: 'Reporting to leadership', ordered: false, items: [
+      'Provide training updates and recommend improvements to the UTM and commander.',
+      'At least one supervisor or training monitor from each work center attends the quarterly unit training meeting (T-2).',
+    ] },
+    { source: `${TP}, para 5.2.8.32, pages 38-39`, heading: 'What the commander sees monthly', ordered: false, items: [
+      'People in training by training status code and skill level.',
+      'Formal school cancellations, reschedules, and no-shows; CDC pass rates.',
+      'Withdrawals from training, trainees beyond 24 months, and progress review results.',
+      'Capability issues: trainer-to-trainee imbalance, equipment shortages.',
+    ] },
+  ],
+  '1.2.3.3': [
+    { source: `${TP}, para 5.1.3, page 27`, heading: 'Short-term goals and the long view', ordered: false, items: [
+      "The supervisor plans specific short-term, mission-related goals for the trainee, and also helps them toward long-range career objectives.",
+    ] },
+    { source: `${TP}, paras 5.2.9.21, 5.2.8.30, and 5.3.3.8, pages 38, 41, and 48`, heading: 'Checking progress against the plan', ordered: false, items: [
+      'Document progress at least monthly: CDC and task progression, certifications, and training counseling.',
+      'The DAF Form 1320a training chart organizes, schedules, and records training goals and qualifications.',
+      'At month 24 of upgrade training, and every 90 days after, the UTM, supervisor, and trainee hold a progress review.',
+    ] },
+  ],
+  '1.2.3.5': [
+    { source: `${TP}, paras 5.2.8.2, 5.2.8.32.10, and 5.2.7.4, pages 34-35 and 39`, heading: 'Measuring whether training works', ordered: false, items: [
+      'Identify training key performance indicators that show success or areas to improve against the mission.',
+      'Units set their own metrics beyond the required ones, such as certifications and special qualifications.',
+      'Self-inspections and staff assistance visits should be deep enough to find both outstanding programs and shortfalls in duty position, task qualification, and expeditionary training.',
+    ] },
+    { source: `${TP}, paras 5.3.3.6 and 5.2.9.22, pages 41 and 47`, heading: 'Evidence to review', ordered: false, items: [
+      'DAF Form 803 task evaluations validate that certifications hold up.',
+      "Field evaluation questionnaires, sent 4 to 6 months after a graduate's course, use the initial evaluation to judge formal training.",
+    ] },
+  ],
+  '1.2.4.1': [
+    { source: `${TP}, paras 3.2.1.4, 3.2.3, and 3.1.2.3.5.6, pages 10-11`, heading: 'Feeding back on career field training', ordered: false, items: [
+      'Send recommended changes, additions, or deletions to a published CFETP to the MAJCOM functional manager for the specialty.',
+      'The STRT and U&TW set training requirements and the mix of formal and on-the-job training for each skill level; the CFM reviews the CFETP annually.',
+    ] },
+    { source: `${TP}, paras 5.2.9.11 and 5.2.9.22, pages 40-41`, heading: 'Feedback on graduates', ordered: false, items: [
+      'Report formal-training deficiencies found at the initial evaluation through the CFETP customer service information line.',
+      'Complete AETC field evaluation questionnaires and field interviews when asked.',
+    ] },
+  ],
+  '1.2.4.4': [
+    { source: `${TP}, paras 5.2.8.16, 5.2.8.17, and 5.2.8.18, page 36`, heading: 'Working through the UTM', ordered: false, items: [
+      'The UTM identifies resources and coordinates training with other units and training providers.',
+      'The UTM helps screen and prioritize annual and out-of-cycle requests, including supplemental training.',
+      'Formal training requests are coordinated through the commander, MPF, MAJCOM functional manager, and training managers as appropriate.',
+    ] },
+    { source: `${TP}, paras 4.11 and 5.2.11.6.2, pages 24 and 42`, heading: 'Contract and special training', ordered: false, items: [
+      'Special training, including contract or commercial courses, is used when regular programs cannot meet a requirement; AETC manages it.',
+      'When qualification comes from contractor-provided training without documentation, a supervisor or trainer who has completed the AFTC may document the task qualification.',
     ] },
   ],
 };

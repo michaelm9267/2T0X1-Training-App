@@ -14,13 +14,13 @@ export const CHECKED_ON = '2 November 2026';
 
 export const PUBLICATIONS = [
   // Replaced, renumbered, or misprinted
-  { pattern: /\bAFI\s?20-110\b/i, status: 'replaced', current: 'DAFMAN 20-110, Nuclear Weapons-Related Materiel (NWRM) Management, 3 October 2024', note: 'Replaced AFI 20-110 (4 June 2018). Paragraph numbers cited from the AFI may have moved.', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafman20-110/dafman20-110.pdf' },
-  { pattern: /\bAFMAN\s?21-201\b/i, status: 'replaced', current: 'DAFMAN 21-201, Munitions Management, 24 October 2024', note: 'Now a DAFMAN.', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafman21-201/dafman21-201.pdf' },
+  { pattern: /\bAFI\s?20-110\b/i, status: 'replaced', current: 'DAFMAN 20-110, Nuclear Weapons-Related Materiel (NWRM) Management, 3 October 2024', note: 'Paragraph numbers the TTGs cite from AFI 20-110 (4 June 2018) may have moved; find the topic in the DAFMAN.', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafman20-110/dafman20-110.pdf' },
+  { pattern: /\bAFMAN\s?21-201\b/i, status: 'replaced', current: 'DAFMAN 21-201, Munitions Management, 24 October 2024', note: '', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafman21-201/dafman21-201.pdf' },
   { pattern: /\b(?:DAF|AF)I\s?31-160\b/i, status: 'wrong', current: 'DAFI 34-160, Mortuary Affairs Program, 3 March 2022', note: 'The mortuary affairs instruction is 34-160, not 31-160.', url: 'https://static.e-publishing.af.mil/production/1/af_a1/publication/dafi34-160/dafi34-160.pdf' },
-  { pattern: /\bAFI\s?38-401\b/i, status: 'replaced', current: 'DAFI 38-401, Continuous Process Improvement', note: 'Now a DAFI. A DAF guidance memorandum renames the program Continuous Improvement and Innovation (CI2).', url: 'https://static.e-publishing.af.mil/production/1/saf_mg/publication/dafi38-401/dafi38-401.pdf' },
-  { pattern: /\bAFI\s?51-110\b/i, status: 'replaced', current: 'DAFI 51-110, Professional Responsibility Program, 12 January 2026', note: 'Replaced AFI 51-110 (11 December 2018).', url: 'https://static.e-publishing.af.mil/production/1/af_ja/publication/dafi51-110/dafi51-110.pdf' },
-  { pattern: /\bAFI\s?24-602\s?V(?:olume\s?)?4\b/i, status: 'replaced', current: 'DAFI 24-602V4, Personal Property Moving and Storage, 2 June 2026', note: 'Replaced AFI 24-602V4 (15 October 2020).', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafi24-602v4/dafi24-602v4.pdf' },
-  { pattern: /\bAFMAN\s?24-210/i, status: 'replaced', current: 'DAFMAN 24-210, Packaging of Hazardous Material, 17 March 2023', note: 'Now a DAFMAN.', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafman24-210/dafman24-210.pdf' },
+  { pattern: /\bAFI\s?38-401\b/i, status: 'replaced', current: 'DAFI 38-401, Continuous Process Improvement', note: 'A DAF guidance memorandum renames the program Continuous Improvement and Innovation (CI2).', url: 'https://static.e-publishing.af.mil/production/1/saf_mg/publication/dafi38-401/dafi38-401.pdf' },
+  { pattern: /\bAFI\s?51-110\b/i, status: 'replaced', current: 'DAFI 51-110, Professional Responsibility Program, 12 January 2026', note: '', url: 'https://static.e-publishing.af.mil/production/1/af_ja/publication/dafi51-110/dafi51-110.pdf' },
+  { pattern: /\bAFI\s?24-602\s?V(?:olume\s?)?4\b/i, status: 'replaced', current: 'DAFI 24-602V4, Personal Property Moving and Storage, 2 June 2026', note: '', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafi24-602v4/dafi24-602v4.pdf' },
+  { pattern: /\bAFMAN\s?24-210/i, status: 'replaced', current: 'DAFMAN 24-210, Packaging of Hazardous Material, 17 March 2023', note: '', url: 'https://static.e-publishing.af.mil/production/1/af_a4/publication/dafman24-210/dafman24-210.pdf' },
   { pattern: /\bDODI\s?4516\.16\b/i, status: 'wrong', current: 'DoDI 4515.16, Use of GSA City Pair Program contracts for travel to inactive duty training', note: 'The STS prints 4516.16; the issuance is 4515.16.', url: 'https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/451516p.pdf' },
   { pattern: /\b(?:DAF|AF)MAN\s?23-122\b/i, status: 'confirm', current: 'DAFMAN 23-300, Materiel Management Procedures', note: '2026 Air Force publications cite DAFMAN 23-300 for materiel management procedures. Confirm on e-Publishing whether it replaced 23-122 before relying on 23-122 paragraph numbers.' },
   { pattern: /\b(?:DAF|AF)I\s?10-401\b/i, status: 'confirm', current: 'DAFI 10-401, Operations Planning and Execution', note: 'Base publications cite it as DAFI 10-401; its current edition could not be confirmed.' },
@@ -74,8 +74,15 @@ export const PUBLICATIONS = [
   { pattern: /^DTR Part (?:I|III|IV|V), (?:Passenger Movement|Mobility|Personal Property|Customs)$/i, status: 'current', current: 'Published on the USTRANSCOM DTR site' },
 ];
 
-export const STATUS_LABELS = { current: 'Current', replaced: 'Replaced', wrong: 'Number error', confirm: 'Confirm' };
+// Only problems get a label. A replaced publication is shown under its new name instead.
+export const STATUS_LABELS = { wrong: 'Number error', confirm: 'Confirm' };
 
 export function publicationStatus(text) {
   return PUBLICATIONS.find(item => item.pattern.test(text)) || null;
+}
+
+// The name to show for a reference: the new regulation when the one cited has been replaced.
+export function displayName(text) {
+  const status = publicationStatus(text);
+  return status?.status === 'replaced' ? status.current : text;
 }

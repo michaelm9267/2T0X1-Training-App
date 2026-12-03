@@ -3,7 +3,7 @@ import { CFETP_EDITION, UTC, competencies } from './stsData';
 import { TTG_PORTAL, TTG_REVIEWED, ttgGroups } from './ttgData';
 import { FILTERS, allReferences, allTasks, buildWorksheet, coreLevels, explainTask, filterTasks, lessonsForTask, taskById, ttgByNumber, ttgsForTask, utcFor } from './cfetpLogic';
 import { GOALS, WORK_CENTERS, buildPlan, stepTexts } from './teaching';
-import { CHECKED, STATUS_LABELS, publicationStatus } from './publications';
+import { CHECKED, STATUS_LABELS, displayName, publicationStatus } from './publications';
 import { PHASES, continueTraining, resumeAt, useProgress } from './progress';
 import { PubRef, PubUpdates, RECORD_SYSTEM, ReportIssue, SourceLink, StepBlock, Steps, Unverified, Verified } from './parts';
 import TeachCard from './TeachCard';
@@ -491,33 +491,40 @@ function SessionView({ session, onRemove, onClear, onOpenTask }) {
   );
 }
 
-// All STS technical references with where each stands today.
+// All STS technical references with where each stands today. A replaced publication is listed
+// under its new name, merged with any other STS entry that now names the same publication.
 function ReferenceList() {
   const [query, setQuery] = useState('');
-  const [onlyChanged, setOnlyChanged] = useState(false);
-  const rows = allReferences.map(ref => ({ ...ref, status: publicationStatus(ref.text) }));
-  const counts = rows.reduce((sum, row) => ({ ...sum, [row.status?.status || 'unchecked']: (sum[row.status?.status || 'unchecked'] || 0) + 1 }), {});
+  const [onlyFlagged, setOnlyFlagged] = useState(false);
+  const rows = [...allReferences.reduce((map, ref) => {
+    const name = displayName(ref.text);
+    const row = map.get(name) || { name, subs: [], status: publicationStatus(ref.text) };
+    row.subs = [...new Set([...row.subs, ...ref.subs])].sort();
+    return map.set(name, row);
+  }, new Map()).values()].sort((a, b) => a.name.localeCompare(b.name));
+  const count = status => rows.filter(row => row.status?.status === status).length;
+  const unchecked = rows.filter(row => !row.status).length;
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const shown = rows.filter(row => (!onlyChanged || (row.status && row.status.status !== 'current'))
-    && words.every(word => `${row.text} ${row.subs.join(' ')}`.toLowerCase().includes(word)));
+  const shown = rows.filter(row => (!onlyFlagged || STATUS_LABELS[row.status?.status])
+    && words.every(word => `${row.name} ${row.subs.join(' ')}`.toLowerCase().includes(word)));
   return (
     <section className="cfetp-panel" aria-label="STS references">
       <h3>STS references ({rows.length})</h3>
-      <p className="cfetp-muted">Every technical reference the STS lists, checked {CHECKED}: {counts.current || 0} current, {counts.replaced || 0} replaced, {counts.wrong || 0} with a number error, {counts.confirm || 0} to confirm, {counts.unchecked || 0} not checked. DTR chapters were read on the USTRANSCOM site; AF and DoD issuances were checked by web search, because e-Publishing and the DoD Issuances site block automated access. Confirm on e-Publishing before you rely on an edition.</p>
+      <p className="cfetp-muted">Every technical reference the STS lists, checked {CHECKED}. Where a publication has been replaced, the new one is listed. {count('wrong')} with a number error and {count('confirm')} to confirm are flagged; {unchecked} were not checked. DTR chapters were read on the USTRANSCOM site; AF and DoD issuances were checked by web search, because e-Publishing and the DoD Issuances site block automated access. Confirm on e-Publishing before you rely on an edition.</p>
       <div className="cfetp-row">
         <label className="cfetp-field"><span>Search references</span>
           <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Number, title, or sub-competency" />
         </label>
-        <label className="cfetp-check cfetp-check-inline"><input type="checkbox" checked={onlyChanged} onChange={event => setOnlyChanged(event.target.checked)} /> Only changed or to confirm</label>
+        <label className="cfetp-check cfetp-check-inline"><input type="checkbox" checked={onlyFlagged} onChange={event => setOnlyFlagged(event.target.checked)} /> Only number errors and items to confirm</label>
       </div>
       <table className="cfetp-table">
-        <thead><tr><th scope="col">Reference (as the STS prints it)</th><th scope="col">Used in</th><th scope="col">Status</th></tr></thead>
-        <tbody>{shown.map(row => <tr key={row.text}>
-          <td>{row.text}</td>
+        <thead><tr><th scope="col">Reference</th><th scope="col">Used in</th><th scope="col">Edition and notes</th></tr></thead>
+        <tbody>{shown.map(row => <tr key={row.name}>
+          <td>{row.name}</td>
           <td>{row.subs.join(', ')}</td>
-          <td>{row.status
-            ? <><span className={`cfetp-badge cfetp-pub-${row.status.status}`}>{STATUS_LABELS[row.status.status]}</span> {row.status.current}{row.status.note && <span className="cfetp-pub-note"> {row.status.note}</span>} <SourceLink status={row.status} /></>
-            : <span className="cfetp-muted">Not checked</span>}</td>
+          <td>{!row.status ? <span className="cfetp-muted">Not checked</span>
+            : STATUS_LABELS[row.status.status] ? <><span className={`cfetp-badge cfetp-pub-${row.status.status}`}>{STATUS_LABELS[row.status.status]}</span> {row.status.current}{row.status.note && <span className="cfetp-pub-note"> {row.status.note}</span>} <SourceLink status={row.status} /></>
+              : <>{row.status.status === 'current' && row.status.current}{row.status.note && <span className="cfetp-pub-note"> {row.status.note}</span>} <SourceLink status={row.status} /></>}</td>
         </tr>)}</tbody>
       </table>
     </section>
