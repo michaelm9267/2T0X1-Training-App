@@ -10,6 +10,7 @@ const trainingModules = [
   { id: 'pax', label: 'PAX Training' },
   { id: 'waps', label: '2T0 WAPS Study Tool' },
   { id: 'cfetp', label: 'CFETP / TTGs' },
+  { id: 'tools', label: 'Tools' },
 ]
 
 function Navbar({ activeModule, onModuleChange }) {
