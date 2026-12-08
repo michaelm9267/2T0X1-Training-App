@@ -38,7 +38,6 @@ test('opens the existing trainer from the CDF Training tab by default', () => {
 
 test.each([
   'PDF Training',
-  'Inbound Training',
   'HHG Training',
   'PAX Training',
 ])('opens a coming-soon screen for %s and returns to CDF Training', moduleName => {
@@ -49,6 +48,13 @@ test.each([
   expect(screen.queryByRole('navigation', { name: 'CDF process steps' })).not.toBeInTheDocument();
   userEvent.click(screen.getByRole('tab', { name: 'CDF Training' }));
   expect(screen.getByRole('navigation', { name: 'CDF process steps' })).toBeInTheDocument();
+});
+
+test('opens the CTH decoder from the Inbound Training tab', () => {
+  render(<App />);
+  userEvent.click(screen.getByRole('tab', { name: 'Inbound Training' }));
+  expect(screen.getByRole('heading', { name: 'CTH Decoder' })).toBeInTheDocument();
+  expect(screen.queryByText('Coming soon')).not.toBeInTheDocument();
 });
 
 test('lists the CDF steps in order and opens Precheck initially', () => {

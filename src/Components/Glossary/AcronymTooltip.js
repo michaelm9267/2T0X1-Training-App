@@ -18,6 +18,11 @@ function caretAt(x, y) {
   return null;
 }
 
+function codeAt(target) {
+  const code = target?.closest?.('[data-code-meaning]');
+  return code && { term: code.textContent, meaning: code.dataset.codeMeaning, rect: code.getBoundingClientRect() };
+}
+
 function acronymAtPoint(x, y, ignore) {
   const caret = caretAt(x, y);
   if (!caret || caret.node?.nodeType !== Node.TEXT_NODE || ignore?.contains(caret.node)) return null;
@@ -39,6 +44,7 @@ function underlineAcronyms(ignore) {
     acceptNode: node => node.parentElement?.closest('script, style, option, textarea, [data-regulation-source], [data-regulation-popup]') || ignore?.contains(node) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
   });
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.parentElement?.closest('[data-code-meaning]')) continue;
     for (const hit of findAcronyms(node.textContent, glossaryFor(node))) {
       const range = new Range();
       range.setStart(node, hit.start);
@@ -54,18 +60,24 @@ export default function AcronymTooltip() {
   const tooltip = useRef(null);
   useEffect(() => {
     let frame = 0;
-    const show = (x, y) => {
-      const hit = acronymAtPoint(x, y, tooltip.current);
-      setTip(current => !hit ? null : current?.term === hit.term && current.rect.left === hit.rect.left && current.rect.top === hit.rect.top ? current : hit);
+    const show = (target, x, y) => {
+      const hit = codeAt(target) || acronymAtPoint(x, y, tooltip.current);
+      setTip(current => !hit ? null : current?.term === hit.term && current.meaning === hit.meaning && current.rect.left === hit.rect.left && current.rect.top === hit.rect.top ? current : hit);
     };
     const move = event => {
       cancelAnimationFrame(frame);
-      const { clientX, clientY } = event;
-      frame = requestAnimationFrame(() => show(clientX, clientY));
+      const { target, clientX, clientY } = event;
+      frame = requestAnimationFrame(() => show(target, clientX, clientY));
     };
-    const tap = event => { if (event.pointerType === 'touch') show(event.clientX, event.clientY); };
+    const tap = event => { if (event.pointerType === 'touch') show(event.target, event.clientX, event.clientY); };
     const hide = () => setTip(null);
     const escape = event => { if (event.key === 'Escape') hide(); };
+    const focus = event => {
+      const hit = codeAt(event.target);
+      if (hit) setTip(hit);
+    };
+    document.addEventListener('focusin', focus);
+    document.addEventListener('focusout', hide);
     document.addEventListener('mousemove', move);
     document.addEventListener('pointerdown', tap);
     document.addEventListener('scroll', hide, true);
@@ -77,6 +89,8 @@ export default function AcronymTooltip() {
     refresh();
     return () => {
       cancelAnimationFrame(frame); clearTimeout(timer); observer.disconnect();
+      document.removeEventListener('focusin', focus);
+      document.removeEventListener('focusout', hide);
       document.removeEventListener('mousemove', move);
       document.removeEventListener('pointerdown', tap);
       document.removeEventListener('scroll', hide, true);

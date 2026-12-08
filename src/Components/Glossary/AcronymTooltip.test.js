@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import AcronymTooltip from './AcronymTooltip';
-import { acronymAt, findAcronyms, lookup } from './acronyms';
+import { acronymAt, findAcronyms, glossaryFor, lookup } from './acronyms';
 
 test('finds glossary terms as whole words, plurals, and parts of paired words', () => {
   expect(findAcronyms('Record the TCN and GWT.').map(hit => hit.term)).toEqual(['TCN', 'GWT']);
@@ -54,4 +54,39 @@ test('WAPS study tool text uses the WAPS glossary, and other screens do not', ()
     Range.prototype.getClientRects = original.rects;
     raf.mockRestore();
   }
+});
+
+test('code tooltips use the row meaning even when the same code appears in multiple tables', () => {
+  render(<>
+    <code tabIndex={0} data-code-meaning="Priority Designator">PD</code>
+    <code tabIndex={0} data-code-meaning="Delivered to the pier">PD</code>
+    <AcronymTooltip />
+  </>);
+  const [priority, status] = screen.getAllByText('PD');
+  const raf = jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callback(); return 1; });
+  try {
+    fireEvent.mouseMove(status);
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Delivered to the pier');
+    fireEvent.focusIn(priority);
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Priority Designator');
+    fireEvent.keyDown(priority, { key: 'Escape' });
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  } finally {
+    raf.mockRestore();
+  }
+});
+
+test('supply terms use the inbound meaning without changing their meaning elsewhere', () => {
+  render(<><p data-glossary="supply">ISU and UJC</p><p>ISU container</p></>);
+  const supply = glossaryFor(screen.getByText('ISU and UJC'));
+  expect(supply.ISU).toBe('Issue transaction in ILS-S');
+  expect(supply.UJC).toBe('Urgency Justification Code');
+  expect(glossaryFor(screen.getByText('ISU container')).ISU).toMatch(/Internal Slingable Unit/);
+});
+
+test('recognizes both spellings of ammunition and explosives and explains the supply context', () => {
+  render(<><p data-glossary="supply">AE transactions</p><p>Handle AE and A&E</p></>);
+  expect(findAcronyms('Handle AE and A&E').map(hit => hit.term)).toEqual(['AE', 'A&E']);
+  expect(glossaryFor(screen.getByText('Handle AE and A&E')).AE).toBe('Ammunition and Explosives');
+  expect(glossaryFor(screen.getByText('AE transactions')).AE).toMatch(/Ammunition and Explosives.*supply status/);
 });

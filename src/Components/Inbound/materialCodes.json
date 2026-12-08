@@ -1,0 +1,1570 @@
+{
+  "dueOutNonstock": [
+    [
+      "A",
+      "No stock level established – First time recurring demand. No previous demand or reparable generation before this request. This code is assigned to change/transfer/or stop MICAP report (B9(*)) transactions by the ILS-S when the type account code is E (equipment) or K (munitions)."
+    ],
+    [
+      "B",
+      "No stock level established - Past recurring demand or reparable generation experience but Air Force stockage policy precluded establishment of a demand-based stock level."
+    ],
+    [
+      "C",
+      "Air Force stockage policy permits a demand-based stock level, but an external decision by HQ AFMC has determined that stocking the item at the base should be restricted. This Cause Code is also assigned when Air Force stockage policy permits a demand-based stock level for the item, but only non-recurring demands have occurred on the NSN."
+    ],
+    [
+      "D",
+      "Base decision not to stock the item. A demand-based stock level exists, but the base has taken action not to stock the item such as assigning a maximum level of zero."
+    ]
+  ],
+  "dueOutStock": [
+    [
+      "F",
+      "Full base stock - Depth of stock insufficient to meet MICAP/due-out requirement."
+    ],
+    [
+      "G",
+      "Full base stock - Quantity necessary for requirement is in AWP status. The number of recoverable items in need of repair is equal to or greater than the authorized stock level. Identifies repair part shortages. Assumes if repair parts had been available, a serviceable asset would have been available."
+    ],
+    [
+      "H",
+      "Less than full base stock - Stock replenishment requisition exceeds priority group UMMIPS standards. Focus attention on source of supply processing of stock replenishment requisitions. Note: Will also be assigned when a due-out has been manually linked to a stock replenishment due-in."
+    ],
+    [
+      "J",
+      "Less than full base stock - Stock replenishment requisition does not exceed priority group UMMIPS standards. Additional follow-up or upgrade action may be required. Note: Will also be assigned when a due-out has been manually linked to a stock replenishment due-in."
+    ],
+    [
+      "K",
+      "Less than full base stock - No stock replenishment due-in established. Take action to determine the reason."
+    ],
+    [
+      "R",
+      "Full base stock – Assets cannot be used to satisfy this requirement because they are deployed, inaccessible (off-base supply point), or unavailable."
+    ],
+    [
+      "S",
+      "Less than full base stock. Stock replenishment requisition exceeds UMMIPS time standards by priority group and AWP assets are on order at time of MICAP."
+    ],
+    [
+      "T",
+      "Less than full base stock. Stock replenishment requisition does not exceed UMMIPS time standards by priority group and AWP assets are on order at time of MICAP."
+    ],
+    [
+      "X",
+      "Less than full base stock. No due-in established and AWP assets are on hand at time of MICAP."
+    ]
+  ],
+  "dueOutSpecial": [
+    [
+      "Y",
+      "Data not available on manually prepared MICAP Start report (B9M) transactions due to the ILS-S being inoperative for unscheduled maintenance."
+    ],
+    [
+      "Z",
+      "System/Commodity received without MICAP item (initial shortage). Cause code Z identifies MICAP incidents due to a lack of initial stockage at the base. This code alerts management to the problem and identifies the items involved. Note: Cause code Z qualifies for one of the other cause codes, but the items involved require special management attention."
+    ],
+    [
+      "1-6",
+      "Command unique."
+    ]
+  ],
+  "afStatus": [
+    [
+      "F1",
+      "Not used."
+    ],
+    [
+      "F2",
+      "Rejected. Uncommitted Military Assistance Program (MAP) value is not large enough to meet the requirement. See F424 MGT notice (Uncommitted MAP Program Value Insufficient to Satisfy Requirement) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "F3",
+      "Rejected. MAP line cutoff or suspended status. See F425 MGT notice (MAP Line Cut Off or Suspended Status) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "F4",
+      "Rejected. Requisition submitted against an AFMC MAP Data Center controlled program line. See F426 MGT notice (REQ Submitted Against AFMC MAP Data Center Controlled Line) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "F5",
+      "Rejected. MAP requisition was submitted to the wrong supply source. Requirement is an Army, Navy, or GSA item. Processing: Check the correct source of supply and submit a new requisition with a new document number and a current Julian date to the appropriate service logistical control office or procure the materiel locally. See F446 MGT notice (MAP REQN Submitted to Incorrect Source) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "F6",
+      "Rejected. Foreign Military Sales (FMS) cooperative logistics or open and requisition type case criteria do not authorize the requisitioning of this item. Note: Applies to equipment items assigned ERRC code S or U. See F447 MGT notice (REJ Item Not Auth For REQN Under FMS) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "F7",
+      "MAP record control number (RCN) or program year, or both, has been changed. The requisition has been sent to the activity indicated in positions 67-69. Processing: Change the supply source in positions 67-69 on your requisition."
+    ],
+    [
+      "F8",
+      "Reject. A SMAG item requisitioned against reparable return line (generic code A9R) and uncommitted program availability generic code A9C is insufficient to process requisition. See F448 MGT notice (REJ STK Fund Item REQND Against Rep Return Line) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "F9",
+      "Not used."
+    ],
+    [
+      "FA",
+      "HQ AFMC will authorize base funds to buy the item locally (even though HQ AFMC has the responsibility to procure the item). FA status does not apply to requisitions from overseas activities, requisitions with advice code 2A, or other requisitions unless the requisitioning activity has agreed to accept responsibility for local purchase (Part I). See F411 MGT notice (Obligation Authority for Local Purchase of CP Item) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FB",
+      "Canceled. The requisition has been canceled. A report of serviceable excess (FTE) transaction has been received for item currently requisitioned."
+    ],
+    [
+      "FC",
+      "The follow-up on materiel release order (MRO) or redistribution order (RDO) has not confirmed or denied shipment. Processing: Confirm with the MRO/RDO release point to confirm shipment. If the requirement still exists, submit a new requisition with a new document number and current Julian date. See F412 MGT notice (Overage Passing Action, ReReqn) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FD",
+      "Not used."
+    ],
+    [
+      "FE",
+      "Not used."
+    ],
+    [
+      "FF",
+      "Rejected. The item is stock listed as non-published and not authorized for requisition, stockage, or issue. REX code 1 assigned. Processing: If the customer still requires the item, manually requisition it with a new document number and current Julian date by message or letter. Include a full justification for reactivating the item and complete information about how the item will be used. See F429 MGT notice (Item Stock Listed as NonPub) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FG",
+      "Rejected. No published or computer disseminated stock number list authorizes Air Force activities to requisition this item. REX code 1 assigned. Processing: Check for errors on the submitted requisition. If the stock number is correct and the requirement exists, manually requisition the item with a new document number and current Julian date by message or letter. Provide the new requisition by message or letter. Provide data about the source of the stock number and complete information about how the item will be used. See F406 MGT notice (Item Not Authorized for Requisitioning by AF Activities) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FH",
+      "Not used."
+    ],
+    [
+      "FI",
+      "Not used."
+    ],
+    [
+      "FJ",
+      "Denied. Requisitioning action was denied when the materiel release order (MRO) or redistribution order (RDO) was first processed. MRO/RDO denial information was previously furnished. Review your records before reinstating supply action. See F428 MGT notice in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FK",
+      "Canceled. The requisitioning activity failed to reply to a request and subsequent follow-up for additional information necessary for processing the requisition. See F430 MGT notice (REQN Activity Failed to Reply to RE for Audit Info) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FL",
+      "Rejected. Item requisitioned is an Insurance item not authorized for stock at base level. REX code 1 assigned. This status will only be provided when priority 09-15 requisitions are received at the source of supply without complete written justification. Processing: If the item is still required, submit a manual requisition with a new document number and current Julian date by either message or letter. Provide complete justification on why the item is needed for stock. See F431 MGT notice (Insurance Item) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information. Note: Priority 01-08 requisitions will not be rejected with FL status since priority requisitions indicate immediate requirements."
+    ],
+    [
+      "FM",
+      "Rejected. MAP requisition was submitted to the wrong supply source. Requirement is an Army, Navy, or GSA item. Processing: Check the correct source of supply and submit a new requisition with a new document number and a current Julian date to the appropriate service logistical control office or procure the materiel locally. See F446 MGT notice (MAP REQN Submitted to Incorrect Source) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FN",
+      "Rejected. Replacement type item. REX code 1 assigned. Processing: Review the authorization. If an EAID requirement exists, submit a new requisition with a new document number and current Julian date and the correct advice code. See F433 MGT notice (Replacement Type Item) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FO",
+      "Rejected. Incomplete or invalid TO reference. REX code 1 assigned. Processing: First determine if TO reference is valid. If valid, ensure the TO reference is loaded in the nomenclature field correctly for the part number according to AFH 23-123, Vol 2, Pt 2, Ch 8. If not, change the nomenclature with an FNL transaction and submit a new requisition with a new document number and current Julian date with document identifier code A0B/A02. If the TO reference is valid and the nomenclature field is correct, submit a new requisition with a new document and current Julian date on DD Form 1348-6, citing the complete TO reference, end item identification, etc. See F451 MGT notice (T.O. Reference Invalid or Incomplete) in AFH 23- 123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FP",
+      "Rejected. Major command has agreed to provide spares support for the requested item. REX code 1 assigned. Processing: Submit a new requisition with a new document number and current Julian date on DD Form 1348-6 to the major command, including what the item will be used for. See F454 MGT notice (Major Command Supported Spares) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FQ",
+      "Change in fund and/or signal code. The requisition has been routed as necessary to the correct source of supply. Requisitions have been changed as followed: a. Status Transactions. If DLATS corrected and rerouted the requisition, the DIC will be AE9. If an ALC corrected and rerouted the requisition, the DIC will be AE1 or AE2. b. NSN. If an ALC changed the fund code and rerouted the requisition, an NSN has been found on which the Air Force is not a recorded user. The NSN found has been screened to see it meets technical requirements for AF use and can replace the part number originally submitted. Action is being initiated to record the Air Force as a user on the NSN. Appropriate changes have been made in Signal and Fund code (positions 51-53), and the Source of Supply (positions 67-69) of the requisition."
+    ],
+    [
+      "FR",
+      "Canceled. Invalid MICAP requirement. See F413 MGT notice (MICAP REQN CANC not confirmed by AF Form 360) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FS",
+      "Canceled. The quantity released has been adjusted to the unit pack quantity. Processing: If additional materiel is still required, submit a new requisition with a new document and a current Julian date for unit pack quantities. Request the exact quantity required using advice code 2D as necessary."
+    ],
+    [
+      "FT",
+      "Suffix code changed. The status quantity previously assigned to the requisition in position 44 has been deleted and reduced by the quantity in positions 25-29. Additional status and suffix codes will be assigned if necessary."
+    ],
+    [
+      "FU",
+      "Rejected. The item has not been procured for stock (items with provisioning source code (PSC) U, X, X1, X1D, 2X2, or X2D). See AFH 23-123, Vol 2, Pt 2, Ch 8 for more information concerning provisioning source codes. REX code 1 assigned. Processing: If the provisioning source code (PSC) entered in positions 67-69 of the status (AE*) transaction is incorrect, submit a new requisition with a new document number and current Julian date on DD Form 1348-6. Include a justification to change the PSC code so the item can be stocked if required. If the PSC is correct, submit a new requisition with a new document number and current Julian date for the Next Higher Assembly (NHA). See F452 MGT notice (Item Not Stocked Provision Source Coded U, X, X1, X1D, X2, or X2D) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FW",
+      "Rejected. The item must be reported as work stoppage according to AFMAN 23-122, Sec 10B, Management of Controlled Material. Note: This code applies to AFMC contractors only."
+    ],
+    [
+      "FX",
+      "Rejected. Item has been assigned Provisioning Source Code A. Parts required to make the assembly are listed in the Technical Order (TO). REX code 1 assigned. Processing: Submit a new requisition with a new document number and current Julian date for the required parts. Note: The PSC A item record should be deleted. See management notice F453 in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "FY",
+      "Rejected. The part number requisitioned is not the preferred item, and has been related to another part number with an assigned NSN which is not used by the Air Force. AFMC IM has initiated catalog action to register the Air Force as a user. Processing: If the part number requisitioned is not available, submit a new requisition with a new document number and a current Julian date using the stock number (positions 8-22) and routing identifier (positions 67-69) identified on the status (AE*) transaction."
+    ],
+    [
+      "FZ",
+      "Canceled. The requisition has been canceled because requisitioned items changed from non-marginal analysis to marginal analysis. See F455 MGT notice (Push Asset Application WRM) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "JA",
+      "Canceled. The Communications Security (COMSEC) item requisitioned was held in BB status for 30 days waiting for the Air Force Equipment Management System (AFEMS) to be updated with an authorization for the item. The requisition was canceled because AFEMS did not receive the authorization from your base. Processing: If the item is still required, submit a new requisition with a new document number and a current Julian date. See F410 MGT notice (Item Requisitioned is COMSEC Equipment) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ]
+  ],
+  "baseStatus": [
+    [
+      "PD",
+      "Base Contracting uses this code to indicate that items have been delivered to the pier (port of embarkation)."
+    ],
+    [
+      "RW",
+      "Inspection uses this code to identify delayed local purchase receipts that contain discrepancies."
+    ],
+    [
+      "Z1",
+      "Cancellation of CE BEAMS due-out."
+    ],
+    [
+      "Z2",
+      "Applies to overseas Standard Procurement System (SPS) activities only. Foreign Service Procurement Determination (FSPD). To have procurement action completed, the requesting organization must provide justification. See management notice F467 in AFH 23-123, Vol 2, Pt 2, Ch 7 for more information."
+    ],
+    [
+      "Z3",
+      "Procurement action cannot be taken until a valid description is provided to Contracting. See management notice F468 in AFH 23-123, Vol 2, Pt 2, Ch 7 for more information."
+    ],
+    [
+      "Z4",
+      "Procurement action cannot be taken until additional data description is provided. See management notice F469 in AFH 23-123, Vol 2, Pt 2, Ch 7 for more information."
+    ],
+    [
+      "Z5",
+      "The due-in was cancelled as the result of an automatic sourcing decision by ES-S. A new due-in with a lateral source was created by ES-S to fulfill the requirement. This status code will not be used on manual inputs for any reason."
+    ],
+    [
+      "Z6",
+      "A cancellation has been generated offline to correct a due-in or due-out detail for receipt or due-out release processing. See F456 MGT notice (Offline CANX to Correct Due-in Detail) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "Z7",
+      "The due-in was canceled as the result of three follow-ups with no response. The due-in is deleted on the fourth follow-up. Also used for cancellation of due-in without source of supply status confirmation."
+    ],
+    [
+      "Z8",
+      "Reserved for internal system control. Assigned to claims receivable detail to identify shipment apparently lost in parcel post shipment. Assigned by Accounting and Finance (A&F) programs."
+    ],
+    [
+      "Z9",
+      "Reserved for internal system control. Assigned to claims receivable detail to identify shipment apparently lost in transportation channels. Assigned by A&F programs."
+    ],
+    [
+      "ZA",
+      "This code applies to Prepositioned Materiel Receipt (PPMR) reversal action by initiating source. These PPMR inputs will be internally reformatted into MILSTRIP cancellations AE1/ZA and processed through status programs."
+    ],
+    [
+      "ZB",
+      "The due-out has been canceled for lack of funds. Program generated."
+    ],
+    [
+      "ZC",
+      "The customer has initiated a due-out cancellation request (AC1) to the source of supply through a REC TEX E input. Due-out canceled."
+    ],
+    [
+      "ZD",
+      "Releveling programs have generated a requisition cancellation request to the source of supply."
+    ],
+    [
+      "ZE",
+      "Contracting cannot buy the item because the description of the item is incomplete. See I963 MGT notice (BPO Unable To Buy) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "ZF",
+      "LRS/Materiel Management Activity has canceled the request before procurement."
+    ],
+    [
+      "ZG",
+      "Item permanently not available from Base Contracting. REX code 1 assigned. REX code 2 will automatically be assigned at overseas bases, except bases in Alaska. See I964 MGT notice (Item Perm/Temp Not Avail LP Sources) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "ZH",
+      "The item is temporarily not available from Base Contracting. REX code 1 assigned. See I964 MGT notice in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "ZJ",
+      "Contract canceled by mutual agreement at the Air Force's request."
+    ],
+    [
+      "ZK",
+      "Contract unilaterally canceled by the Air Force."
+    ],
+    [
+      "ZL",
+      "Contract canceled by mutual agreement at the vendor's request."
+    ],
+    [
+      "ZM",
+      "Contract unilaterally canceled by vendor due to failure to perform."
+    ],
+    [
+      "ZN",
+      "Cancellation of a repair and return due-in because the repair activity was not able to repair the item. See F450 MGT notice (Unable to Repair) in AFH 23-123, Vol 2, Pt 2, Ch 7 for additional information."
+    ],
+    [
+      "ZO",
+      "Due-out cancellation of an obligated due-out."
+    ],
+    [
+      "ZP",
+      "The quantity in positions 25-29 has been canceled."
+    ],
+    [
+      "ZQ",
+      "The due-out was canceled through the S04 bench stock semiannual review."
+    ],
+    [
+      "ZR",
+      "Canceled. The extended dollar value is greater than the maximum limit of a federal supply schedule. Requisition from appropriate GSA region."
+    ],
+    [
+      "ZS",
+      "The due-out has been canceled through the daily or weekly review of due- outs."
+    ],
+    [
+      "ZW",
+      "The due-out has been canceled through the monthly or quarterly validation of due-outs."
+    ],
+    [
+      "ZU",
+      "The due-out has been canceled through the aircraft records validation required by AFI 21-101."
+    ],
+    [
+      "ZX",
+      "The Awaiting Parts (AWP) due-out has been canceled because the end item has been turned in with Maintenance Action Taken Code (MATC) 4 (Not Reparable This Station (NRTS) due to lack of parts)."
+    ],
+    [
+      "ZY",
+      "Canceled. This requisition's dollar value exceeds the limitation for commodity assignment that overseas bases can purchase. Prepare an offline requisition with a new document number and current Julian date to the source of supply assigned responsibility for the commodity (GSA, DLA, or the applicable AF item manager)."
+    ],
+    [
+      "ZZ",
+      "Local Purchase Items Only. Requisition held in suspense awaiting additional obligation authority. See Stock Fund Manager to obtain additional obligation authority."
+    ],
+    [
+      "99",
+      "Follow-up Counter. Assigned by the ILS-S to record follow-up action on due-in details without status. The counter begins with “99” and decreases by one each time another follow-up transaction is created. For example, 96 would represent four follow-up transactions."
+    ]
+  ],
+  "micapDelete": [
+    [
+      "1",
+      "Received from ALC"
+    ],
+    [
+      "2",
+      "Received from DLA/Other Services"
+    ],
+    [
+      "3",
+      "Satisfied through Lateral Support"
+    ],
+    [
+      "4",
+      "Cannibalization Has Been Used To Preclude MICAP Occurrence N/A to AWP"
+    ],
+    [
+      "5",
+      "Receipt of Base Procured Item"
+    ],
+    [
+      "6",
+      "Received from Base Assets"
+    ],
+    [
+      "7",
+      "WRM Asset Has Been Used To Meet Requirement"
+    ],
+    [
+      "8",
+      "Cannibalization Has Been Used To Satisfy MICAP Occurrence N/A to AWP"
+    ],
+    [
+      "9",
+      "Reported in Error (MICAP Hours Backed Out)"
+    ],
+    [
+      "0",
+      "Cancellation/Administrative transfer when codes 1-9 do not apply"
+    ],
+    [
+      "T",
+      "Automated termination generated by the D165B system. Hours are backed out to 5 days after shipment date (AFMC-managed items) or 5 days after status date (non-AFMC managed items). This code is assigned after the base fails to respond to three consecutive D165B system interrogations."
+    ],
+    [
+      "B",
+      "Automatic termination generated by the D165B system. Hours are backed out to zero (0). The base has failed to respond to three consecutive D165B system interrogations. Records do not meet the criteria for Delete code T."
+    ]
+  ],
+  "micapAdvice": [
+    [
+      "A",
+      "Basic MICAP Incident START Report"
+    ],
+    [
+      "F",
+      "Cancellation - Initiated by Requester"
+    ],
+    [
+      "L",
+      "Transfer of Incident to Lateral Requisition"
+    ],
+    [
+      "G",
+      "Incident Still Open - Material Not Received (B9Z input only)"
+    ],
+    [
+      "P",
+      "Reserved"
+    ],
+    [
+      "Q",
+      "Indicative Data Correction"
+    ],
+    [
+      "R",
+      "Upgrade of Non-Reportable Condition to a Reportable Condition"
+    ],
+    [
+      "S",
+      "Status From Non-AFMC Sources of Supply (B9Z report only)"
+    ],
+    [
+      "T",
+      "Transfer of Requisition from One End-Item to Another"
+    ],
+    [
+      "U",
+      "Change of a Reportable MICAP Condition to Another Reportable Condition"
+    ],
+    [
+      "V",
+      "Report of Cannibalization from One End-Item to Another after Termination"
+    ],
+    [
+      "W",
+      "WRM Asset Has Been Used to Preclude MICAP"
+    ],
+    [
+      "Z",
+      "Basic MICAP Incident STOP Report"
+    ]
+  ],
+  "micapError": [
+    [
+      "A",
+      "Document Number"
+    ],
+    [
+      "B",
+      "Standard Reporting Designator"
+    ],
+    [
+      "C",
+      "Serial Number"
+    ],
+    [
+      "D",
+      "Action Year"
+    ],
+    [
+      "E",
+      "MICAP Condition Code"
+    ],
+    [
+      "F",
+      "FSC/MMAC"
+    ],
+    [
+      "G",
+      "Stock Number"
+    ],
+    [
+      "H",
+      "Action Day"
+    ],
+    [
+      "J",
+      "Cause Code"
+    ],
+    [
+      "K",
+      "Source of Supply"
+    ],
+    [
+      "L",
+      "Hour Code"
+    ],
+    [
+      "M",
+      "Processing Organization"
+    ],
+    [
+      "N",
+      "Command Code"
+    ],
+    [
+      "P",
+      "Work Unit Code"
+    ],
+    [
+      "Q",
+      "Deletion Code"
+    ],
+    [
+      "R",
+      "Budget Code"
+    ],
+    [
+      "S",
+      "Advice Code"
+    ],
+    [
+      "T",
+      "Quantity"
+    ],
+    [
+      "Z",
+      "Multi-Error"
+    ]
+  ],
+  "routing": [
+    [
+      "JBB",
+      "Commercial"
+    ],
+    [
+      "JBF",
+      "Federal Prison Industries"
+    ],
+    [
+      "JBG",
+      "Buy U.S."
+    ],
+    [
+      "JBH",
+      "Federal Supply Schedule"
+    ],
+    [
+      "JBK",
+      "Commercial (Justification)"
+    ],
+    [
+      "JBL",
+      "DSA (POL)"
+    ],
+    [
+      "JBP",
+      "Base Fuels"
+    ],
+    [
+      "LPR",
+      "Medical Systems"
+    ],
+    [
+      "SVS",
+      "Services"
+    ]
+  ],
+  "micapHour": [
+    [
+      "A",
+      "00:01–00:59"
+    ],
+    [
+      "B",
+      "01:00–01:59"
+    ],
+    [
+      "C",
+      "02:00–02:59"
+    ],
+    [
+      "D",
+      "03:00–03:59"
+    ],
+    [
+      "E",
+      "04:00–04:59"
+    ],
+    [
+      "F",
+      "05:00–05:59"
+    ],
+    [
+      "G",
+      "06:00–06:59"
+    ],
+    [
+      "H",
+      "07:00–07:59"
+    ],
+    [
+      "J",
+      "08:00–08:59"
+    ],
+    [
+      "K",
+      "09:00–09:59"
+    ],
+    [
+      "L",
+      "10:00–10:59"
+    ],
+    [
+      "M",
+      "11:00–11:59"
+    ],
+    [
+      "N",
+      "12:00–12:59"
+    ],
+    [
+      "P",
+      "13:00–13:59"
+    ],
+    [
+      "Q",
+      "14:00–14:59"
+    ],
+    [
+      "R",
+      "15:00–15:59"
+    ],
+    [
+      "S",
+      "16:00–16:59"
+    ],
+    [
+      "T",
+      "17:00–17:59"
+    ],
+    [
+      "U",
+      "18:00–18:59"
+    ],
+    [
+      "V",
+      "19:00–19:59"
+    ],
+    [
+      "W",
+      "20:00–20:59"
+    ],
+    [
+      "X",
+      "21:00–21:59"
+    ],
+    [
+      "Y",
+      "22:00–22:59"
+    ],
+    [
+      "Z",
+      "23:00–24:00"
+    ]
+  ],
+  "micapCondition": [
+    [
+      "E",
+      "Not mission capable supply: ECM pods, missiles or drones other than ICBMs, or spare engines."
+    ],
+    [
+      "F",
+      "Partial mission capability: aircraft, ICBMs, trainers or MTS/RTE."
+    ],
+    [
+      "G",
+      "Aircraft or ICBM not mission capable supply, or trainer/MTS/RTE out of commission."
+    ],
+    [
+      "K",
+      "Communications, electronic or cryptological equipment out of commission."
+    ],
+    [
+      "L",
+      "Communications, electronic or cryptological equipment operating at limited capacity."
+    ],
+    [
+      "M",
+      "Aircraft or ICBM battle damage."
+    ],
+    [
+      "N",
+      "P-15 firefighting vehicle partially mission capable."
+    ],
+    [
+      "P",
+      "Selected photographic equipment not mission capable supply."
+    ],
+    [
+      "R",
+      "Aerospace ground equipment operating at limited capacity."
+    ],
+    [
+      "V",
+      "Vehicle not mission capable supply."
+    ],
+    [
+      "W",
+      "Aerospace ground equipment out of commission."
+    ]
+  ],
+  "und": [
+    [
+      "A",
+      "Shortage prevents an assigned mission, task or associated training."
+    ],
+    [
+      "B",
+      "Shortage impairs mission performance or reduces training effectiveness."
+    ],
+    [
+      "C",
+      "Other requirements, including stock replenishment and initial stockage."
+    ],
+    [
+      "1",
+      "MICAP backorder for an inoperative end item that cannot accomplish its primary mission.",
+      "Uses UND A for priority calculation."
+    ],
+    [
+      "J",
+      "MICAP backorder for an end item whose primary mission capability is impaired.",
+      "Uses UND A for priority calculation."
+    ],
+    [
+      "/",
+      "MICAP backorder for battle damage caused by hostile action.",
+      "Uses UND A for priority calculation."
+    ]
+  ],
+  "fad": [
+    [
+      "1",
+      "Combat",
+      "FAD I in the priority chart."
+    ],
+    [
+      "2",
+      "Combat readiness",
+      "FAD II in the priority chart."
+    ],
+    [
+      "3",
+      "Deployment readiness",
+      "FAD III in the priority chart."
+    ],
+    [
+      "4",
+      "Active and reserve",
+      "FAD IV in the priority chart."
+    ],
+    [
+      "5",
+      "Other",
+      "FAD V in the priority chart."
+    ]
+  ],
+  "priority": [
+    [
+      "01",
+      "FAD I and UND A"
+    ],
+    [
+      "02",
+      "FAD II and UND A"
+    ],
+    [
+      "03",
+      "FAD III and UND A"
+    ],
+    [
+      "04",
+      "FAD I and UND B"
+    ],
+    [
+      "05",
+      "FAD II and UND B"
+    ],
+    [
+      "06",
+      "FAD III and UND B"
+    ],
+    [
+      "07",
+      "FAD IV and UND A"
+    ],
+    [
+      "08",
+      "FAD V and UND A"
+    ],
+    [
+      "09",
+      "FAD IV and UND B"
+    ],
+    [
+      "10",
+      "FAD V and UND B"
+    ],
+    [
+      "11",
+      "FAD I and UND C"
+    ],
+    [
+      "12",
+      "FAD II and UND C"
+    ],
+    [
+      "13",
+      "FAD III and UND C"
+    ],
+    [
+      "14",
+      "FAD IV and UND C"
+    ],
+    [
+      "15",
+      "FAD V and UND C"
+    ]
+  ],
+  "ujc": [
+    [
+      "/A",
+      "Battle damage.",
+      "MICAP condition M."
+    ],
+    [
+      "1A",
+      "Aerospace vehicle or ICBM not mission capable supply.",
+      "MICAP condition G."
+    ],
+    [
+      "1C",
+      "Radar out of commission for parts.",
+      "MICAP condition K."
+    ],
+    [
+      "1D",
+      "Navigational aid inoperative for parts.",
+      "MICAP condition K."
+    ],
+    [
+      "1E",
+      "Communications, cryptological or meteorological equipment out of commission for parts.",
+      "MICAP condition K."
+    ],
+    [
+      "1F",
+      "Vehicle inoperative for parts.",
+      "MICAP condition V."
+    ],
+    [
+      "1G",
+      "Aerospace ground equipment out of commission for parts.",
+      "MICAP condition W."
+    ],
+    [
+      "1H",
+      "Electronic warfare pod inoperative or missile/drone not mission capable supply, excluding ICBMs.",
+      "MICAP condition E."
+    ],
+    [
+      "1M",
+      "Aerospace engine not mission capable supply.",
+      "MICAP condition E."
+    ],
+    [
+      "1O",
+      "MICAP-reportable precision measurement equipment inoperative for parts.",
+      "MICAP condition W."
+    ],
+    [
+      "1P",
+      "Trainer cannot perform any of its designated training objective.",
+      "MICAP condition G."
+    ],
+    [
+      "1Y",
+      "Reportable airborne image recording or support equipment not mission capable supply.",
+      "MICAP condition P."
+    ],
+    [
+      "AA",
+      "Aerospace vehicle or ICBM supply shortage."
+    ],
+    [
+      "AC",
+      "Radar equipment parts requirement."
+    ],
+    [
+      "AD",
+      "Navigational aid parts requirement."
+    ],
+    [
+      "AE",
+      "Communications, cryptological or meteorological equipment parts requirement."
+    ],
+    [
+      "AF",
+      "Vehicle deadlined for parts."
+    ],
+    [
+      "AG",
+      "Aerospace ground equipment parts requirement."
+    ],
+    [
+      "AH",
+      "Electronic warfare pod, missile or drone supply shortage, excluding ICBMs."
+    ],
+    [
+      "AJ",
+      "Aerospace munitions not mission capable supply."
+    ],
+    [
+      "AK",
+      "Industrial or production work stoppage due to lack of materiel.",
+      "Assigned only by HQ AFMC activities with 20- or 23-series SRANs, excluding 2300."
+    ],
+    [
+      "AL",
+      "Vital base real property facility inoperative."
+    ],
+    [
+      "AM",
+      "Aerospace engine supply shortage."
+    ],
+    [
+      "AN",
+      "Research, development or engineering test project stopped for supplies."
+    ],
+    [
+      "AO",
+      "Precision measurement equipment laboratory parts requirement."
+    ],
+    [
+      "AP",
+      "Training equipment parts requirement."
+    ],
+    [
+      "AR",
+      "Awaiting Parts (AWP) for an unserviceable recoverable item in the repair cycle."
+    ],
+    [
+      "AU",
+      "Time change or time compliance technical order (TCTO) requirement."
+    ],
+    [
+      "AV",
+      "Initial or replacement controlled mission equipment, station set or housekeeping set items."
+    ],
+    [
+      "AW",
+      "Work order requirement without a more specific designation."
+    ],
+    [
+      "AY",
+      "Reportable airborne image recording or support equipment shortage."
+    ],
+    [
+      "AZ",
+      "Requirement without a more specific justification.",
+      "AZ can also identify critical medical or disaster relief. BZ can also identify essential organizational clothing."
+    ],
+    [
+      "BC",
+      "Radar equipment parts requirement."
+    ],
+    [
+      "BD",
+      "Navigational aid parts requirement."
+    ],
+    [
+      "BE",
+      "Communications, cryptological or meteorological equipment parts requirement."
+    ],
+    [
+      "BF",
+      "Vehicle deadlined for parts."
+    ],
+    [
+      "BG",
+      "Aerospace ground equipment parts requirement."
+    ],
+    [
+      "BH",
+      "Electronic warfare pod, missile or drone supply shortage, excluding ICBMs."
+    ],
+    [
+      "BJ",
+      "Aerospace munitions not mission capable supply."
+    ],
+    [
+      "BK",
+      "Industrial or production work stoppage due to lack of materiel.",
+      "Assigned only by HQ AFMC activities with 20- or 23-series SRANs, excluding 2300."
+    ],
+    [
+      "BL",
+      "Vital base real property facility inoperative."
+    ],
+    [
+      "BM",
+      "Aerospace engine supply shortage."
+    ],
+    [
+      "BN",
+      "Research, development or engineering test project stopped for supplies."
+    ],
+    [
+      "BO",
+      "Precision measurement equipment laboratory parts requirement."
+    ],
+    [
+      "BP",
+      "Training equipment parts requirement."
+    ],
+    [
+      "BQ",
+      "Delayed discrepancy due-out."
+    ],
+    [
+      "BR",
+      "Awaiting Parts (AWP) for an unserviceable recoverable item in the repair cycle."
+    ],
+    [
+      "BS",
+      "Health, welfare or morale requirement."
+    ],
+    [
+      "BT",
+      "War reserve materiel or mobility requirement.",
+      "ILS-S can also assign BT for high-priority mission support kits."
+    ],
+    [
+      "BU",
+      "Time change or time compliance technical order (TCTO) requirement."
+    ],
+    [
+      "BV",
+      "Initial or replacement controlled mission equipment, station set or housekeeping set items."
+    ],
+    [
+      "BW",
+      "Work order requirement without a more specific designation."
+    ],
+    [
+      "BY",
+      "Reportable airborne image recording or support equipment shortage."
+    ],
+    [
+      "BZ",
+      "Requirement without a more specific justification.",
+      "AZ can also identify critical medical or disaster relief. BZ can also identify essential organizational clothing."
+    ],
+    [
+      "CC",
+      "Radar equipment parts requirement."
+    ],
+    [
+      "CD",
+      "Navigational aid parts requirement."
+    ],
+    [
+      "CE",
+      "Communications, cryptological or meteorological equipment parts requirement."
+    ],
+    [
+      "CF",
+      "Vehicle deadlined for parts."
+    ],
+    [
+      "CG",
+      "Aerospace ground equipment parts requirement."
+    ],
+    [
+      "CH",
+      "Electronic warfare pod, missile or drone supply shortage, excluding ICBMs."
+    ],
+    [
+      "CL",
+      "Vital base real property facility inoperative."
+    ],
+    [
+      "CM",
+      "Aerospace engine supply shortage."
+    ],
+    [
+      "CN",
+      "Research, development or engineering test project stopped for supplies."
+    ],
+    [
+      "CO",
+      "Precision measurement equipment laboratory parts requirement."
+    ],
+    [
+      "CP",
+      "Training equipment parts requirement."
+    ],
+    [
+      "CQ",
+      "Delayed discrepancy due-out."
+    ],
+    [
+      "CS",
+      "Health, welfare or morale requirement."
+    ],
+    [
+      "CT",
+      "War reserve materiel or mobility requirement.",
+      "ILS-S can also assign BT for high-priority mission support kits."
+    ],
+    [
+      "CU",
+      "Time change or time compliance technical order (TCTO) requirement."
+    ],
+    [
+      "CV",
+      "Initial or replacement controlled mission equipment, station set or housekeeping set items."
+    ],
+    [
+      "CW",
+      "Work order requirement without a more specific designation."
+    ],
+    [
+      "CX",
+      "Initial or replacement equipment authorization inventory data (EAID) shortage."
+    ],
+    [
+      "CZ",
+      "Requirement without a more specific justification.",
+      "AZ can also identify critical medical or disaster relief. BZ can also identify essential organizational clothing."
+    ],
+    [
+      "JA",
+      "Aerospace vehicle or ICBM partially mission capable supply.",
+      "MICAP condition F."
+    ],
+    [
+      "JC",
+      "Radar operating at limited capacity for lack of parts.",
+      "MICAP condition L."
+    ],
+    [
+      "JD",
+      "Navigational aid operating at limited capacity for lack of parts.",
+      "MICAP condition L."
+    ],
+    [
+      "JE",
+      "Communications, cryptological or meteorological equipment operating at limited capacity for lack of parts.",
+      "MICAP condition L."
+    ],
+    [
+      "JF",
+      "P-15 firefighting vehicle partially mission capable supply.",
+      "MICAP condition N."
+    ],
+    [
+      "JG",
+      "Aerospace ground equipment operating at limited capacity for lack of parts.",
+      "MICAP condition R."
+    ],
+    [
+      "JO",
+      "MICAP-reportable precision measurement equipment operating at limited capacity for lack of parts.",
+      "MICAP condition R."
+    ],
+    [
+      "JP",
+      "Trainer operates with limited training capability.",
+      "MICAP condition F."
+    ],
+    [
+      "JY",
+      "Reportable airborne image recording or support equipment partially mission capable supply.",
+      "MICAP condition F."
+    ]
+  ],
+  "denial": [
+    [
+      "D",
+      "On-hand assets are deployed.",
+      "May be entered on a manual A2-series transaction."
+    ],
+    [
+      "E",
+      "Assets are built up and cannot be broken down locally.",
+      "May be entered on a manual A2-series transaction."
+    ],
+    [
+      "F",
+      "On-hand assets are at an off-base supply point.",
+      "May be entered on a manual A2-series transaction."
+    ],
+    [
+      "G",
+      "Available assets have an incompatible interchangeable and substitute group (ISG) source code.",
+      "May be entered on a manual A2-series transaction."
+    ],
+    [
+      "W",
+      "Warehouse refusal. The on-hand group balance is zero.",
+      "May be entered on a manual A2-series transaction."
+    ],
+    [
+      "X",
+      "Inventory control point requested cancellation.",
+      "May be entered on a manual A2-series transaction."
+    ],
+    [
+      "1",
+      "No assets on hand in the requested condition.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "3",
+      "On-hand balance is at or below the authorized requisitioning objective for a non-MICAP priority 01–15 redistribution order.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "4",
+      "Item record or applicable unserviceable detail is missing.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "5",
+      "War reserve materiel due-out quantity is below the redistribution order quantity.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "6",
+      "Date of last demand is nonzero or fewer than 910 days old.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "A",
+      "No firm due-in-from-maintenance assets in the requested condition, excluding on-hand assets.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "C",
+      "Firm due-in-from-maintenance assets, excluding deficiency report exhibits, are at or below the authorized requisitioning objective for a non-MICAP priority 01–15 redistribution order.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "I",
+      "Condition or identity change prevents shipment.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "J",
+      "Partial denial because the requested-condition balance is zero.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "L",
+      "Partial denial because the balance is at or below the authorized requisitioning objective for a non-MICAP priority 01–15 redistribution order.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "N",
+      "No assets are accessible for automatic release against the redistribution order.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "S",
+      "Balance is at or below the authorized safety level for a non-MICAP priority 01–08 redistribution order.",
+      "Assigned by ILS-S."
+    ],
+    [
+      "T",
+      "Balance is at or below the authorized requisitioning objective for a priority 09–15 redistribution order.",
+      "Assigned by ILS-S."
+    ]
+  ],
+  "difmStatus": [
+    [
+      "Blank",
+      "No location established."
+    ],
+    [
+      "AWF",
+      "Awaiting testing."
+    ],
+    [
+      "AWM",
+      "Awaiting maintenance."
+    ],
+    [
+      "AWP",
+      "Awaiting parts with one AWP due-out detail."
+    ],
+    [
+      "AWR",
+      "Tires awaiting recap."
+    ],
+    [
+      "AXC",
+      "Aircraft cross-country."
+    ],
+    [
+      "BFN",
+      "Base-funded nonstandard major supply or command-peculiar repair cycle item."
+    ],
+    [
+      "CBM",
+      "Condition-based maintenance."
+    ],
+    [
+      "CEH",
+      "Scheduled work order item in the base civil engineer holding area."
+    ],
+    [
+      "CMD",
+      "CEM mobile detachment."
+    ],
+    [
+      "CTE",
+      "Contract maintenance for equipment."
+    ],
+    [
+      "CTR",
+      "Contract maintenance or technical repair center."
+    ],
+    [
+      "DWO",
+      "Item with UJC AR or BR retained on the system."
+    ],
+    [
+      "DWP",
+      "Repair-cycle component of another repair-cycle item awaiting parts."
+    ],
+    [
+      "FEM",
+      "Forecasted engine maintenance."
+    ],
+    [
+      "FWP",
+      "Former AWP item ready for scheduling and repair."
+    ],
+    [
+      "IID",
+      "In-transit issue to deployed location."
+    ],
+    [
+      "INO",
+      "In-transit issue off base."
+    ],
+    [
+      "INR",
+      "In-transit return from off base."
+    ],
+    [
+      "INV",
+      "Inventory action."
+    ],
+    [
+      "INW",
+      "In shop."
+    ],
+    [
+      "IRD",
+      "In-transit return from deployed location."
+    ],
+    [
+      "MDR",
+      "Deficiency report exhibit."
+    ],
+    [
+      "MTM",
+      "Maintenance-to-maintenance."
+    ],
+    [
+      "MWI",
+      "ICBM maintenance awaiting installation."
+    ],
+    [
+      "MWP",
+      "Awaiting parts with a bits-and-pieces MICAP due-out against the end item."
+    ],
+    [
+      "OAM",
+      "Retained on system."
+    ],
+    [
+      "PDM",
+      "Programmed depot maintenance."
+    ],
+    [
+      "RFS",
+      "Warehouse or organization refusal."
+    ],
+    [
+      "RPR",
+      "Repair and return."
+    ],
+    [
+      "TCG",
+      "Time change."
+    ],
+    [
+      "TIN",
+      "Turn-in to LRS Materiel Management."
+    ],
+    [
+      "TOC",
+      "Time compliance technical order required for the end item."
+    ],
+    [
+      "TWP",
+      "Bits and pieces needed for repair are in transit."
+    ],
+    [
+      "V22",
+      "Awaiting historical maintenance data (AFTO Form 95)."
+    ],
+    [
+      "VHM",
+      "Vehicle maintenance work order holding."
+    ],
+    [
+      "Z(NN)",
+      "Reserved for major command assignment, with a numeric suffix."
+    ],
+    [
+      "Z(XX)",
+      "Reserved for major command assignment, with an alphabetic suffix."
+    ],
+    [
+      "(NN)P",
+      "Awaiting parts with two or more AWP due-outs.",
+      "For example, 02P means two and 03P means three."
+    ],
+    [
+      "02P",
+      "Awaiting parts with two AWP due-out details."
+    ],
+    [
+      "03P",
+      "Awaiting parts with three AWP due-out details."
+    ]
+  ],
+  "actionTaken": [
+    [
+      "A",
+      "Bench checked and repaired."
+    ],
+    [
+      "B",
+      "Bench checked and found serviceable."
+    ],
+    [
+      "C",
+      "Bench checked and repair deferred, including deficiency report exhibits."
+    ],
+    [
+      "D",
+      "Bench checked and transferred to another base for bench check, calibration or repair."
+    ],
+    [
+      "F",
+      "Repaired."
+    ],
+    [
+      "G",
+      "Repaired or replaced attaching units, seals, gaskets, packing, tubing or similar items."
+    ],
+    [
+      "J",
+      "Calibrated without adjustment."
+    ],
+    [
+      "K",
+      "Calibrated and adjusted."
+    ],
+    [
+      "L",
+      "Adjusted."
+    ],
+    [
+      "R",
+      "Unserviceable turn-in from outside Maintenance.",
+      "Supply action code. Do not use for DIFM turn-in."
+    ],
+    [
+      "S",
+      "Serviceable turn-in of an item originally requested as an initial issue.",
+      "Supply action code. Do not use for DIFM turn-in."
+    ],
+    [
+      "T",
+      "Serviceable turn-in that does not affect demand data, such as WRM, supply point, RSP or MSK assets.",
+      "Supply action code. Do not use for DIFM turn-in."
+    ],
+    [
+      "U",
+      "Serviceable turn-in of an item originally requested as a replacement issue. Reduces recurring demand by the quantity returned.",
+      "Supply action code. Do not use for DIFM turn-in."
+    ],
+    [
+      "V",
+      "Cleaned."
+    ],
+    [
+      "X",
+      "Tested, inspected or serviced."
+    ],
+    [
+      "Z",
+      "Painted."
+    ],
+    [
+      "1",
+      "Not reparable at this station: repair unauthorized."
+    ],
+    [
+      "2",
+      "Not reparable at this station: equipment, tools or facilities unavailable."
+    ],
+    [
+      "3",
+      "Not reparable at this station: technical skills unavailable."
+    ],
+    [
+      "4",
+      "Not reparable at this station: parts unavailable."
+    ],
+    [
+      "5",
+      "Not reparable at this station: shop backlog."
+    ],
+    [
+      "6",
+      "Not reparable at this station: technical data unavailable."
+    ],
+    [
+      "7",
+      "Not reparable at this station: resources unavailable."
+    ],
+    [
+      "8",
+      "Bench checked and returned to depot at the system or item manager’s direction."
+    ],
+    [
+      "9",
+      "Condemned."
+    ],
+    [
+      "Blank",
+      "Typical EOQ item turn-in. See the table’s exceptions for codes C, T and U."
+    ]
+  ]
+}

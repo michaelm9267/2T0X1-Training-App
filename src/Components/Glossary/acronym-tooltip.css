@@ -17,3 +17,10 @@
 .acronym-tooltip[hidden] { display: none; }
 .acronym-tooltip strong { color: var(--accent); letter-spacing: .03em; }
 ::highlight(acronym) { text-decoration: underline dotted; text-decoration-color: rgba(94, 224, 197, .7); text-underline-offset: 3px; }
+
+[data-code-meaning] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: rgba(94, 224, 197, .7);
+  text-underline-offset: 3px;
+}

@@ -3,6 +3,8 @@ import { WAPS_GLOSSARY } from './wapsAcronyms';
 // Acronyms and codes shown in the trainer, with what each stands for.
 export const GLOSSARY = {
   AB: 'Air Base',
+  AE: 'Ammunition and Explosives',
+  'A&E': 'Ammunition and Explosives',
   AF: 'Air Force',
   AFB: 'Air Force Base',
   AGE: 'Aerospace Ground Equipment',
@@ -77,11 +79,81 @@ export const GLOSSARY = {
   UAM: 'Andersen AFB, Guam (aerial port code)',
 };
 
-const TOKEN = /[A-Za-z0-9][A-Za-z0-9/-]*[A-Za-z0-9]|[A-Za-z]/g;
+const TOKEN = /[A-Za-z0-9][A-Za-z0-9/&-]*[A-Za-z0-9]|[A-Za-z]/g;
 
 // Text inside an element marked data-glossary="waps" (the WAPS Study Tool) also uses the WAPS terms.
 const STUDY_GLOSSARY = { ...GLOSSARY, ...WAPS_GLOSSARY };
-export const glossaryFor = node => (node?.nodeType === 1 ? node : node?.parentElement)?.closest('[data-glossary="waps"]') ? STUDY_GLOSSARY : GLOSSARY;
+const SUPPLY_GLOSSARY = {
+  ...GLOSSARY,
+  AAC: 'Acquisition Advice Code',
+  AE: 'Ammunition and Explosives. In ILS-S transaction identifiers, AE refers to the supply status transaction family.',
+  AFMC: 'Air Force Materiel Command',
+  AWP: 'Awaiting Parts',
+  CIIC: 'Controlled Inventory Item Code',
+  CTH: 'Consolidated Transaction History',
+  DEMIL: 'Demilitarization',
+  DIC: 'Document Identifier Code',
+  DIFM: 'Due-In From Maintenance',
+  DLA: 'Defense Logistics Agency',
+  EAID: 'Equipment Authorization Inventory Data',
+  EEX: 'Excess Exception Code',
+  EOQ: 'Economic Order Quantity',
+  ERRC: 'Expendability, Recoverability, Reparability Category',
+  ERRCD: 'Expendability, Recoverability, Reparability Category Designator',
+  'ES-S': 'Enterprise Solution–Supply',
+  FAD: 'Force Activity Designator',
+  FSC: 'Federal Supply Class',
+  GSA: 'General Services Administration',
+  HMIC: 'Hazardous Materiel Identification Code',
+  IEX: 'Issue Exception Code',
+  'ILS-S': 'Integrated Logistics Solution–Supply',
+  INQ: 'Inquiry transaction',
+  INQDN: 'Inquiry by Document Number',
+  INQSN: 'Inquiry by Stock Number',
+  ISG: 'Interchangeable and Substitute Group',
+  ISU: 'Issue transaction in ILS-S',
+  LJC: 'Level Justification Code',
+  MATC: 'Maintenance Action Taken Code',
+  MICAP: 'Mission Capability',
+  MILSTRIP: 'Military Standard Requisitioning and Issue Procedures',
+  MMAC: 'Materiel Management Aggregation Code',
+  MSK: 'Mission Support Kit',
+  NMCS: 'Not Mission Capable Supply',
+  NRTS: 'Not Reparable This Station',
+  PD: 'Priority Designator in requisition priority tables',
+  PMCS: 'Partial Mission Capable Supply',
+  PMIC: 'Precious Metals Indicator Code',
+  PPMR: 'Prepositioned Materiel Receipt',
+  QUP: 'Quantity Unit Pack',
+  REC: 'Receipt transaction in ILS-S',
+  REX: 'Requisition Exception Code',
+  RIC: 'Routing Identifier Code',
+  RID: 'Routing Identifier Code',
+  ROD: 'Report of Discrepancy',
+  RSP: 'Readiness Spares Package',
+  SDR: 'Supply Discrepancy Report',
+  SEX: 'Shipment Exception Code',
+  SPC: 'Stockage Priority Code',
+  SPS: 'Standard Procurement System',
+  SRAN: 'Stock Record Account Number',
+  SRD: 'Standard Reporting Designator',
+  TCC: 'Type Cargo Code',
+  TCTO: 'Time Compliance Technical Order',
+  TEX: 'Transaction Exception Code',
+  TRIC: 'Transaction Identification Code',
+  TTPC: 'Type Transaction Phrase and Code',
+  UJC: 'Urgency Justification Code',
+  UMMIPS: 'Uniform Materiel Movement and Issue Priority System',
+  UND: 'Urgency of Need Designator',
+  WRM: 'War Reserve Materiel',
+};
+
+export function glossaryFor(node) {
+  const scope = (node?.nodeType === 1 ? node : node?.parentElement)?.closest('[data-glossary]')?.dataset.glossary;
+  if (scope === 'waps') return STUDY_GLOSSARY;
+  if (scope === 'supply') return SUPPLY_GLOSSARY;
+  return GLOSSARY;
+}
 
 // The glossary term for a word, allowing a plural "s" (DoDAACs).
 export function lookup(word, glossary = GLOSSARY) {
