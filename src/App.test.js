@@ -50,9 +50,11 @@ test.each([
   expect(screen.getByRole('navigation', { name: 'CDF process steps' })).toBeInTheDocument();
 });
 
-test('opens the CTH decoder from the Inbound Training tab', () => {
+test('opens the dock, then the CTH decoder under Supply Tools, from the Inbound Training tab', () => {
   render(<App />);
   userEvent.click(screen.getByRole('tab', { name: 'Inbound Training' }));
+  expect(screen.getByRole('button', { name: 'Open trailer doors' })).toBeInTheDocument();
+  userEvent.click(screen.getByRole('button', { name: 'Supply Tools' }));
   expect(screen.getByRole('heading', { name: 'CTH Decoder' })).toBeInTheDocument();
   expect(screen.queryByText('Coming soon')).not.toBeInTheDocument();
 });

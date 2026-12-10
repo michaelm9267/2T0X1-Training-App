@@ -1,6 +1,6 @@
 /* Plain-English wording for the CTH decoder: who a document belongs to, what each line did, and a short story of the whole history.
    The codes and their official meanings stay in cthLogic.js; this file only puts them in everyday words. */
-import { days, fmtDate, fmtNsn, julian4, ttpcInfo } from './cthLogic';
+import { days, fmtDate, fmtNsn, julian4, orderedUnder, ttpcInfo } from './cthLogic';
 
 // Activity codes (AFH 23-123 Vol 1, Table 2.4) said as "who asked".
 const WHO = {
@@ -36,8 +36,15 @@ export function plainLine(C, r, rows = []) {
       if (r.tric === 'ISU') return `Issued ${n} to ${forWhom}.${shelf}`;
       if (r.tric === 'DOR') return `Sent ${n} to ${forWhom} to fill their back order.${shelf}`;
       if (r.tric === 'A2A') return `Shipped ${n} to another base or depot on a redistribution order.${shelf}`;
+      if (r.tric === 'A21') return `Shipped ${n} to an overseas base or depot on a redistribution order.${shelf}`;
+      if (r.tric === 'MSI') return `Issued ${n} to ${forWhom}.${shelf}`;
       return `Took ${n} out of stock.${shelf}`;
     case '3Q': return `Issued ${n} to ${forWhom} while the system was down; it was posted afterward.${shelf}`;
+    case '3S': return `Shipped ${n} off base for depot repair (NRTS: not repairable this station).`;
+    case '2P': return `Opened a DIFM record for ${n}: ${forWhom} now owes supply the broken unit back (due in from maintenance).`;
+    case '2O': return `Closed a DIFM record for ${n}: the broken unit came back to supply, or the record was cleared.`;
+    case '5O': case '5P': return 'The priority and delivery data (UMMIPS) on the order was changed. No parts moved.';
+    case '4W': return 'Noted that the base does not keep this item on the shelf (zero requisitioning objective), so it has to be ordered for the customer.';
     case '3A': return r.tric === 'TRM' ? `Sent ${n} to disposal (DLA Disposition Services).${shelf}` : `Transferred ${n} out of stock.${shelf}`;
     case '1V': {
       const forDoc = isCustomerDoc(r.other) ? ` It is for ${who(r.other)}, who is waiting on it (back order ${r.other}).` : '';
@@ -59,7 +66,7 @@ export function plainLine(C, r, rows = []) {
     case '4D': return `A special stock level was added or changed (${r.qty}). No parts moved.`;
     case '6I': return `The warehouse bin location was changed${r.other ? ` to ${r.other.split(/\s+/).pop()}` : ''}. No parts moved.`;
     case '5U': return 'Shipping details were recorded for an outgoing shipment.';
-    case '2J': return `${cap(n)} were added to a readiness spares kit (RSP).`;
+    case '2J': case '2L': return `${cap(n)} were added to a readiness spares kit (RSP).`;
     case '2K': return `${cap(n)} were removed from a readiness spares kit (RSP).`;
     case '6V': return 'Readiness or war reserve kit details were changed. No parts moved.';
     case '1C': return `${cap(n)} were taken off a supply point.`;
@@ -88,6 +95,9 @@ export function plainSummary(C, cth, a, asOf) {
     const cls = C.fsc[it.nsn.slice(0, 4)];
     out.push(`${it.nomen || 'This item'} (${fmtNsn(it.nsn)}) is ${kind}${cls ? ` in the "${cls}" supply class` : ''}${it.ui ? `, issued ${UI[it.ui] ? (it.ui === 'EA' ? UI.EA : `by ${UI[it.ui]}`) : `in units of ${it.ui}`}` : ''}.`);
   }
+  const under = new Map();
+  for (const r of cth.rows) { const n = orderedUnder(r.other, it); if (n) (under.get(n) || under.set(n, new Set()).get(n)).add(r.doc); }
+  for (const [n, d] of under) out.push(`${d.size} ${d.size === 1 ? 'document was' : 'documents were'} ordered under NSN ${fmtNsn(n)} but processed under this CTH's NSN, ${fmtNsn(it.nsn)}: ${[...d].join(', ')}.`);
   if (a.first) out.push(`The history runs from ${fmtDate(a.first)} to ${fmtDate(a.last)}: ${cth.rows.length} lines in all.`);
   const lastMove = cth.rows.find(r => ['1A', '1B', '3A', '3Q'].includes(r.ttpc));
   if (a.balance != null) out.push(`After the last stock change${lastMove && lastMove.date ? ` (${fmtDate(lastMove.date)})` : ''}, ${a.balance} ${a.balance === 1 ? 'was' : 'were'} on the shelf.`);

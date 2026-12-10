@@ -28,7 +28,26 @@ export const fmtNsn = n => /^\d{13}$/.test(n) ? `${n.slice(0, 4)}-${n.slice(4, 6
 
 const ROW = /^(.+?)\s+(\d{3})\s+([0-9][0-9A-Z])\s+([0-9A-Z]{3})\s+(\d{6})\s+(\d{6})(?:\s+(\d{5}))?\s+(\d{10})$/;
 const HEADER = /^(\d{13})([A-Z0-9]{2})?\s+(.*)$/;
-const NOISE = /^(PAGING|CURRENT ITEM-RECORD|TRANSACTION HISTORY|STOCK NUMBER|DOCUMENT NBR)|F10=|^-+$/i;
+const NOISE = /^(PAGING|CURRENT ITEM-RECORD|TRANSACTION HISTORY|STOCK NUMBER|DOCUMENT NBR|THE TTPC DEFINITIONS)|F10=|^-+$/i;
+const SERIAL = /^\d{10}$/;
+const DOC_LINE = /^[A-Z0-9][A-Z0-9 ]{3,14}$/;
+
+/* Some copies of the CTH screen put every field on its own line. A record always ends with the 10-digit serial,
+   so the lines collected since the last record are read back from the end: [DOLT], balance, quantity, TRIC, TTPC
+   and FIA, which leaves the document number and, when present, the "other" column (requested SN, UI and price,
+   related document) in front. Returns null when the lines do not fit, and the lines left over in front. */
+function stackedRow(lines, ser) {
+  let k = lines.length;
+  const take = re => (k > 0 && re.test(lines[k - 1]) ? lines[--k] : null);
+  const dolt = take(/^\d{5}$/) || '';
+  const bal = take(/^\d{6}$/), qty = take(/^\d{6}$/), tric = take(/^[0-9A-Z]{3}$/), ttpc = take(/^[0-9][0-9A-Z]$/), fia = take(/^\d{3}$/);
+  if (!bal || !qty || !tric || !ttpc || !fia || k === 0) return null;
+  let start = k - 1;
+  if (k >= 2 && DOC_LINE.test(lines[k - 2])) start = k - 2;
+  else if (!DOC_LINE.test(lines[k - 1])) return null;
+  const [doc, other = ''] = lines.slice(start, k);
+  return {row: {doc, other, fia, ttpc, tric, qty: +qty, bal, dolt, ser, date: julian5(ser.slice(0, 5))}, left: lines.slice(0, start)};
+}
 
 function splitHead(head) {
   if (head.length <= 14) return [head.trim(), ''];
@@ -59,6 +78,8 @@ function parseItem(line) {
 export function parseCth(text) {
   const out = {asOf: null, item: null, rows: [], skipped: []};
   const lines = String(text || '').replace(/\r/g, '').split('\n');
+  let pending = [];   // lines waiting for a serial number, for the one-field-per-line layout
+  const flush = (left = pending) => { out.skipped.push(...left); pending = []; };
   for (const raw of lines) {
     const line = raw.replace(/\s+$/, '');
     const s = line.trim();
@@ -67,13 +88,21 @@ export function parseCth(text) {
     if (ao) out.asOf = new Date(+ao[3], MONTHS.indexOf(ao[2].toUpperCase()), +ao[1]);
     const m = s.match(ROW);
     if (m) {
+      flush();
       const [doc, other] = splitHead(m[1]);
       out.rows.push({i: out.rows.length, doc, other, fia: m[2], ttpc: m[3], tric: m[4], qty: +m[5], bal: m[6], dolt: m[7] || '', ser: m[8], date: julian5(m[8].slice(0, 5))});
       continue;
     }
     if (!out.item && HEADER.test(s) && !out.rows.length) { out.item = parseItem(s); continue; }
-    if (!NOISE.test(s) && !ao) out.skipped.push(s);
+    if (SERIAL.test(s)) {
+      const hit = stackedRow(pending, s);
+      if (hit) { flush(hit.left); out.rows.push({i: out.rows.length, ...hit.row}); }
+      else flush([...pending, s]);
+      continue;
+    }
+    if (!NOISE.test(s) && !ao) pending.push(s);
   }
+  flush();
   // 1SI (delivery confirmation) lines carry the last six digits of the transaction they confirm in the balance column.
   for (const r of out.rows) {
     if (r.tric !== '1SI') continue;
@@ -136,11 +165,23 @@ export function decodeDoc(C, doc, ref) {
   return {kind, cite, parts, date, note};
 }
 
+/* The stock number in the "Requested SN" column when it differs from the CTH's own: the requisition was ordered under
+   that NSN but processed under the one the CTH is for. Empty when the column holds anything else or the same NSN. */
+export function orderedUnder(other, item) {
+  const m = (other || '').match(/^(\d{13})([A-Z0-9]{2})?$/);
+  return m && item && m[1] !== item.nsn ? m[1] : '';
+}
+
 /* What the "Requested SN" column holds on this line. */
-export function decodeOther(C, other) {
+export function decodeOther(C, other, item) {
   if (!other) return null;
   let m = other.match(/^(\d{13})([A-Z0-9]{2})?$/);
-  if (m) return {label: 'Requested stock number', value: `${fmtNsn(m[1])}${m[2] ? ' ' + m[2] : ''}`};
+  if (m) {
+    const value = `${fmtNsn(m[1])}${m[2] ? ' ' + m[2] : ''}`;
+    if (orderedUnder(other, item)) return {label: 'Ordered under stock number', value,
+      note: `The requisition was ordered under ${fmtNsn(m[1])}, but it was processed under ${fmtNsn(item.nsn)}, the stock number this CTH is for.`};
+    return {label: 'Requested stock number', value, note: item ? 'The same stock number this CTH is for.' : ''};
+  }
   m = other.match(/^([A-Z]{2})\s+(\d{10})$/);
   if (m) return {label: 'Unit of issue and unit price', value: `${m[1]} ${m[2]}`, note: 'Shown as recorded; the price field carries implied decimals.'};
   if (/^[A-Z0-9]{14}$/.test(other)) return {label: 'Related document', value: other, note: 'On a due-in, this is usually the customer document (due-out) the requisition fills.'};

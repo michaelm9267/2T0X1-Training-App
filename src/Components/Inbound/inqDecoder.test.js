@@ -187,6 +187,7 @@ S032 MGT NO TRANS HISTORY BUILT   5310009990001  01
 
 test('the Inbound tab switches between the two decoders', () => {
   render(<InboundCenter />);
+  userEvent.click(screen.getByRole('button', { name: 'Supply Tools' }));
   expect(screen.getByRole('heading', { name: 'CTH Decoder' })).toBeInTheDocument();
   userEvent.click(screen.getByRole('button', { name: /INQSN Decoder/ }));
   expect(screen.getByRole('heading', { name: 'INQSN Decoder' })).toBeInTheDocument();

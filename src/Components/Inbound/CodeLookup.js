@@ -3,6 +3,7 @@ import './cthDecoder.css';
 import { NOTICES } from './inqLogic';
 import { modernCite } from './sources';
 import materialCodes from './materialCodes.json';
+import { ITC, LABEL_AUTH, SLAR_CC, SRC as SHELF_SRC } from './shelfLife';
 
 const pad = n => String(n).padStart(3, '0');
 const uniq = a => [...new Set(a.filter(Boolean))];
@@ -49,6 +50,9 @@ export const CATALOG = [
   { id: 'tcc', group: 'Shipping and handling', title: 'Type cargo codes', what: 'Tells transportation what kind of cargo an item is: hazardous, ESD-sensitive, general cargo and so on.', src: 'I', rows: ({ I }) => Object.entries(I.tcc).map(([k, v]) => [k, v[0], v[1]]) },
   { id: 'qup', group: 'Shipping and handling', title: 'Quantity unit pack (QUP)', what: 'How many units come in one pack from the source of supply.', src: 'I', rows: ({ I }) => Object.entries(I.qup).map(([k, v]) => [k, /^\d+$/.test(v) ? `${v} per pack` : v]) },
   { id: 'shelf', group: 'Shipping and handling', title: 'Shelf-life codes', what: 'How long an item stays usable in storage.', src: 'I', rows: ({ I }) => Object.entries(I.shelf) },
+  { id: 'itc', group: 'Shipping and handling', title: 'Shelf-life inspection type codes (ITC)', what: 'What a Type II (extendable) shelf-life item needs before its date can be extended. Visual inspection is always needed, so ILS-S keeps one code.', cite: SHELF_SRC.itc, rows: () => Object.entries(ITC).map(([k, [m, d]]) => [k, m, d]) },
+  { id: 'slarCc', group: 'Shipping and handling', title: 'Shelf-life condition codes on the SLAR', what: 'The condition codes ILS-S puts on Shelf Life Asset Records as shelf life runs out, including the internal-only U.', cite: "ILS-S User's Manual Ch 41, Table 41-1 and Table 41-5", rows: () => SLAR_CC },
+  { id: 'slAuth', group: 'Shipping and handling', title: 'Shelf-life extension label authority', what: 'The authority entered on a DD Form 2477 shelf-life extension label.', cite: SHELF_SRC.label, rows: () => LABEL_AUTH },
   { id: 'hmic', group: 'Shipping and handling', title: 'Hazardous materiel codes (HMIC)', what: 'Whether hazardous materiel data exists for an item.', src: 'I', rows: ({ I }) => Object.entries(I.hmic) },
   { id: 'ciic', group: 'Shipping and handling', title: 'Controlled inventory item codes (CIIC)', what: 'Security and handling control for an item.', src: 'C', rows: ({ C }) => Object.entries(C.ciic).map(([k, v]) => [k, v.join(' ')]) },
   { id: 'demil', group: 'Shipping and handling', title: 'DEMIL codes', what: 'Whether an item must be demilitarized before disposal, and how.', src: 'I', rows: ({ I }) => Object.entries(I.demil) },
@@ -158,7 +162,7 @@ function CodeLookup() {
         <p>Supply and receiving reference: {total.toLocaleString()} codes in {tables.length} tables. Search for a code (BB, 1B, XB3, A22), a table name or acronym (UJC, MICAP), or a word (back ordered, hazardous).</p>
       </header>
 
-      <div className="code-bar">
+      <div className="code-bar" data-tour="code-bar">
         <input type="search" aria-label="Search codes and meanings" placeholder="Search a code or a word" value={query} onChange={e => { setQuery(e.target.value); setLimit(PAGE); }} />
         <select aria-label="Table" value={table} onChange={e => pick(e.target.value)}>
           <option value="all">All tables</option>

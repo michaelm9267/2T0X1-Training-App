@@ -145,7 +145,7 @@ function RejectGuide() {
         <p>Every reject and management notice in the ILS-S User's Manual ({counts.REJ.toLocaleString()} rejects and {counts.MGT.toLocaleString()} management notices), with step-by-step fixes. Type the reject number, search for words from the notice, or paste the whole notice.</p>
       </header>
 
-      <div className="cth-input">
+      <div className="cth-input" data-tour="rej-input">
         <label htmlFor="rej-q">Reject number, words, or the whole notice</label>
         <textarea id="rej-q" rows={3} spellCheck={false} placeholder={'356   or   due-in not loaded   or paste:\nREC FB4877...\n123356 REJ DUE-IN DETAIL NOT LOADED'}
           value={query} onChange={ev => { setQuery(ev.target.value); setPicked(null); setLimit(PAGE); }} />

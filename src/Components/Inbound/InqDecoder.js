@@ -145,7 +145,7 @@ function InqDecoder() {
         <p className="cth-privacy">Everything runs in this browser. Nothing you upload or paste is sent anywhere or saved.</p>
       </header>
 
-      {I && <details className="cth-card inq-howto">
+      {I && <details className="cth-card inq-howto" data-tour="inq-howto">
         <summary><strong>How to run an INQSN</strong> <span>what each box on the input screen does, and a retrieval code builder</span></summary>
         <div className="cth-scroll"><table>
           <thead><tr><th>Screen box</th><th>What to put in it</th><th>Reference</th></tr></thead>
@@ -156,7 +156,7 @@ function InqDecoder() {
         <Builder I={I} />
       </details>}
 
-      <div className="cth-input">
+      <div className="cth-input" data-tour="inq-input">
         <label htmlFor="inq-text">INQSN output</label>
         <textarea id="inq-text" value={text} onChange={e => setText(e.target.value)} spellCheck="false" rows={text ? 6 : 10}
           placeholder={'INQSN4730…  01  1ALL      FB…      9…\nITEM RECORD (101)       WHSE-LOC: …\nSTK-NBR: …   SD: 01   UI: EA   SER/BAL: …\n…'} />

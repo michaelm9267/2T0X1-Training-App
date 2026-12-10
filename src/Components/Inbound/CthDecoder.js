@@ -1,6 +1,8 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
-import { analyze, bucket, decodeDoc, decodeItem, decodeOther, fmtDate, fmtNsn, julian5, lineMeaning, parseCth, tricInfo, ttpcInfo } from './cthLogic';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { analyze, bucket, decodeDoc, decodeItem, decodeOther, fmtDate, orderedUnder, fmtNsn, julian5, lineMeaning, parseCth, tricInfo, tricTitle, ttpcInfo } from './cthLogic';
 import { plainLine, plainSummary, TERMS, who } from './cthPlain';
+import { chainFor, chainStory } from './cthChain';
+import useModalDialog from '../Training/useModalDialog';
 import CTH_SAMPLE from './cthSample';
 import './cthDecoder.css';
 
@@ -10,9 +12,53 @@ function Parts({ parts }) {
   return <dl className="cth-parts">{parts.map(p => <div key={p.label}><dt>{p.label}</dt><dd><code>{p.value}</code>{p.note && <span>{p.note}</span>}</dd></div>)}</dl>;
 }
 
-function LineDetail({ C, r, rows, asOf }) {
+/* A code that shows its meaning in the app-wide tooltip (Glossary/AcronymTooltip) on hover or keyboard focus. */
+function CodeTip({ value, meaning }) {
+  if (!meaning) return <code>{value}</code>;
+  return <code tabIndex={0} data-code-meaning={meaning} aria-label={`${value}, ${meaning}`}>{value}</code>;
+}
+const tricTip = (C, code) => C && (tricTitle(C, code) || 'Not in the TRIC table');
+const ttpcTip = (C, code) => { const p = C && ttpcInfo(C, code); return p ? `${p[1]} (${p[0]})` : C && 'Not in the TTPC table'; };
+
+/* The whole processing chain a line belongs to, told in plain English, in a modal window. */
+function ChainWindow({ C, cth, start, onClose }) {
+  const dialog = useRef(null);
+  useModalDialog(dialog, onClose);
+  const chain = useMemo(() => chainFor(cth.rows, start), [cth, start]);
+  const story = useMemo(() => chainStory(C, chain, cth.rows, cth.item), [C, chain, cth]);
+  const picked = cth.rows[start];
+  return (
+    <div className="cmos-overlay" onMouseDown={e => e.target === e.currentTarget && onClose()}>
+      <article className="cth cth-chain" role="dialog" aria-modal="true" aria-labelledby="cth-chain-title" tabIndex={-1} ref={dialog}>
+        <header>
+          <h4 id="cth-chain-title">{chain.upkeep ? 'Record upkeep' : 'Processing chain'} for <code>{picked.doc}</code></h4>
+          <button type="button" aria-label="Close the chain" onClick={onClose}>×</button>
+        </header>
+        <section className="cth-chain-story" aria-label="Chain in plain English">
+          {story.map(t => <p key={t}>{t}</p>)}
+        </section>
+        <h5>Step by step, oldest first</h5>
+        <ol className="cth-chain-steps">
+          {chain.steps.map(({ r, why }) => (
+            <li key={r.i} className={`cth-${bucket(r)}${r.i === start ? ' cth-chain-picked' : ''}`}>
+              <div className="cth-chain-meta">
+                <span>{fmtDate(r.date)}</span><span>TR {r.ser}</span><code>{r.doc}</code>
+                <CodeTip value={r.tric} meaning={tricTip(C, r.tric)} /><CodeTip value={r.ttpc} meaning={ttpcTip(C, r.ttpc)} />
+              </div>
+              <p>{plainLine(C, r, cth.rows)}</p>
+              <small>{why}</small>
+            </li>
+          ))}
+        </ol>
+        {!chain.upkeep && <p className="cth-hint">How the chain is found: lines on the same document, the delivery confirmation (1SI) that signs for a line, a document or shipment reference one line names and another carries, and back-to-back transaction (TR) serial numbers on the same day, which ILS-S posts when one action triggers the next (a receipt released straight to a waiting customer posts REC, then DOR). Price checks and other record upkeep lines are left out.</p>}
+      </article>
+    </div>
+  );
+}
+
+function LineDetail({ C, r, rows, asOf, item }) {
   const d = decodeDoc(C, r.doc, r.date || asOf);
-  const o = decodeOther(C, r.other);
+  const o = decodeOther(C, r.other, item);
   const p = ttpcInfo(C, r.ttpc);
   const tric = tricInfo(C, r.tric);
   const link = r.confirms != null ? rows[r.confirms] : r.confirmedBy != null ? rows[r.confirmedBy] : null;
@@ -45,12 +91,55 @@ function LineDetail({ C, r, rows, asOf }) {
   );
 }
 
+const NO_FIELDS = { from: '', to: '', tric: [], ttpc: [] };
+
+/* A dropdown checklist: tick any number of codes. Nothing ticked means every code is shown. */
+function MultiPick({ label, options, picked, onChange }) {
+  const box = useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const away = e => { if (box.current && !box.current.contains(e.target)) setIsOpen(false); };
+    const esc = e => { if (e.key === 'Escape') { setIsOpen(false); box.current?.querySelector('summary')?.focus(); } };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [isOpen]);
+  const toggle = code => onChange(picked.includes(code) ? picked.filter(c => c !== code) : [...picked, code]);
+  const shownAs = !picked.length ? 'All' : picked.length <= 3 ? picked.join(', ') : `${picked.length} picked`;
+  return (
+    <details ref={box} className="cth-pick" open={isOpen} onToggle={e => setIsOpen(e.currentTarget.open)}>
+      <summary aria-label={`${label}: ${shownAs}`}>{label} <strong>{shownAs}</strong></summary>
+      <fieldset>
+        <legend className="cth-sr">{label}</legend>
+        {picked.length > 0 && <button type="button" onClick={() => onChange([])}>Show all</button>}
+        {options.map(([code, n, meaning]) => (
+          <label key={code}><input type="checkbox" checked={picked.includes(code)} onChange={() => toggle(code)} />
+            <code>{code}</code><span>{meaning}</span><small>{n}</small></label>
+        ))}
+      </fieldset>
+    </details>
+  );
+}
+/* 'YYYY-MM-DD' from a date input to a local Date (the rows' dates are local midnight), and back. */
+const isoDate = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const isoValue = d => d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : undefined;
+/* The codes found in one column, most frequent first, with how many lines carry each. */
+const tally = (rows, key) => {
+  const n = {};
+  for (const r of rows) n[r[key]] = (n[r[key]] || 0) + 1;
+  return Object.entries(n).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+};
+
 function CthDecoder() {
   const [C, setC] = useState(null);
   const [text, setText] = useState('');
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(null);
+  const [fields, setFields] = useState(NO_FIELDS);
+  const [chainOf, setChainOf] = useState(null);
+  const closeChain = useCallback(() => setChainOf(null), []);
   const [fileNote, setFileNote] = useState('');
 
   useEffect(() => {
@@ -67,7 +156,15 @@ function CthDecoder() {
     for (const r of cth.rows) n[bucket(r)] = (n[bucket(r)] || 0) + 1;
     return n;
   }, [cth]);
-  const shown = cth.rows.filter(r => (filter === 'all' || bucket(r) === filter) && (!query || `${r.doc} ${r.other} ${r.tric} ${r.ttpc}`.toUpperCase().includes(query.toUpperCase())));
+  useEffect(() => { setFields(NO_FIELDS); setChainOf(null); }, [text]);
+  const choices = useMemo(() => ({ tric: tally(cth.rows, 'tric'), ttpc: tally(cth.rows, 'ttpc') }), [cth]);
+  const from = isoDate(fields.from), to = isoDate(fields.to);
+  const fieldsOn = Boolean(fields.from || fields.to || fields.tric.length || fields.ttpc.length);
+  const shown = cth.rows.filter(r => (filter === 'all' || bucket(r) === filter)
+    && (!query || `${r.doc} ${r.other} ${r.tric} ${r.ttpc}`.toUpperCase().includes(query.toUpperCase()))
+    && (!fields.tric.length || fields.tric.includes(r.tric)) && (!fields.ttpc.length || fields.ttpc.includes(r.ttpc))
+    && (!from || (r.date && r.date >= from)) && (!to || (r.date && r.date <= to)));
+  const setField = (k, v) => { setFields(f => ({ ...f, [k]: v })); setOpen(null); };
   const glossary = useMemo(() => {
     if (!C) return [];
     const by = {};
@@ -96,12 +193,12 @@ function CthDecoder() {
         <p className="cth-privacy">Everything runs in this browser. Nothing you upload or paste is sent anywhere or saved.</p>
       </header>
 
-      <div className="cth-input">
+      <div className="cth-input" data-tour="cth-input">
         <label htmlFor="cth-text">CTH text</label>
         <textarea id="cth-text" value={text} onChange={e => { setText(e.target.value); setOpen(null); }} spellCheck="false" rows={text ? 6 : 10}
           placeholder={'5310…FR 01 EA  B  26218 26341 XB3 F01 U WASHER\nFB500062810039   781 1B REC 000004 000004 26341  2634105141\n…'} />
         <div className="cth-actions">
-          <button type="button" onClick={() => { setText(CTH_SAMPLE); setOpen(null); }}>Load sample</button>
+          <button type="button" data-tour="cth-sample" onClick={() => { setText(CTH_SAMPLE); setOpen(null); }}>Load sample</button>
           <label className="cth-file">Upload PDF or text file<input type="file" accept=".pdf,application/pdf,.txt,text/plain" onChange={load} /></label>
           <button type="button" onClick={() => { setText(''); setOpen(null); setQuery(''); setFilter('all'); setFileNote(''); }} disabled={!text}>Clear</button>
           {fileNote && <span className="cth-status" aria-live="polite">{fileNote}</span>}
@@ -118,7 +215,7 @@ function CthDecoder() {
         <Parts parts={decodeItem(C, cth.item, asOf)} />
       </section>}
 
-      {a && <section className="cth-card cth-story" aria-labelledby="cth-story">
+      {a && <section className="cth-card cth-story" aria-labelledby="cth-story" data-tour="cth-story">
         <h4 id="cth-story">In plain English</h4>
         <ul>{plainSummary(C, cth, a, asOf).map((t, i) => <li key={i}>{t}</li>)}</ul>
         <details className="cth-terms">
@@ -164,12 +261,22 @@ function CthDecoder() {
           </section>
         </div>
 
-        <section className="cth-card" aria-labelledby="cth-lines">
+        <section className="cth-card" aria-labelledby="cth-lines" data-tour="cth-lines">
           <h4 id="cth-lines">Transactions</h4>
-          <p className="cth-hint">Newest first, as ILS-S lists them. Press Decode on any line to see every code on it.</p>
-          <div className="cth-filters" role="group" aria-label="Filter transactions">
+          <p className="cth-hint">Newest first, as ILS-S lists them. Press Decode on any line to see every code on it, or click a document number to follow its whole processing chain in plain English.</p>
+          <div className="cth-filters" role="group" aria-label="Filter transactions" data-tour="cth-filters">
             {FILTERS.filter(([k]) => k === 'all' || counts[k]).map(([k, l]) => <button type="button" key={k} aria-pressed={filter === k} onClick={() => { setFilter(k); setOpen(null); }}>{l} <span>{counts[k]}</span></button>)}
             <input type="search" aria-label="Search document or code" placeholder="Search document or code" value={query} onChange={e => setQuery(e.target.value)} />
+          </div>
+          <div className="cth-fields" role="group" aria-label="Filter by field" data-tour="cth-fields">
+            <label>From <input type="date" value={fields.from} min={isoValue(a.first)} max={fields.to || isoValue(a.last)} onChange={e => setField('from', e.target.value)} /></label>
+            <label>To <input type="date" value={fields.to} min={fields.from || isoValue(a.first)} max={isoValue(a.last)} onChange={e => setField('to', e.target.value)} /></label>
+            <MultiPick label="TRIC" picked={fields.tric} onChange={v => setField('tric', v)}
+              options={choices.tric.map(([c, n]) => [c, n, (tricTitle(C, c) || 'Not in the TRIC table').split(' / ')[0]])} />
+            <MultiPick label="TTPC" picked={fields.ttpc} onChange={v => setField('ttpc', v)}
+              options={choices.ttpc.map(([c, n]) => [c, n, ttpcInfo(C, c) ? ttpcInfo(C, c)[0] : 'Not in the TTPC table'])} />
+            {fieldsOn && <button type="button" onClick={() => { setFields(NO_FIELDS); setOpen(null); }}>Clear field filters</button>}
+            <span className="cth-status" aria-live="polite">Showing {shown.length} of {cth.rows.length}</span>
           </div>
           <div className="cth-scroll"><table className="cth-lines">
             <thead><tr><th>Date</th><th>Document</th><th>TRIC</th><th>TT</th><th>What happened</th><th>Qty</th><th>On shelf</th><th><span className="cth-sr">Details</span></th></tr></thead>
@@ -177,11 +284,11 @@ function CthDecoder() {
               const m = lineMeaning(C, r), isOpen = open === r.i;
               return <Fragment key={r.i}>
                 <tr className={`cth-${bucket(r)}`}>
-                  <td>{fmtDate(r.date)}</td><td><code>{r.doc}</code>{r.other && <small>{r.other}</small>}</td><td><code>{r.tric}</code></td><td><code>{r.ttpc}</code></td>
+                  <td>{fmtDate(r.date)}</td><td><button type="button" className="cth-doclink" data-tour={r === shown[0] ? 'cth-doc' : undefined} aria-label={`Show the chain for document ${r.doc}, TR ${r.ser}`} onClick={() => setChainOf(r.i)}><code>{r.doc}</code></button>{r.other && <small>{orderedUnder(r.other, cth.item) ? `Ordered under ${fmtNsn(orderedUnder(r.other, cth.item))}` : r.other}</small>}</td><td><CodeTip value={r.tric} meaning={tricTip(C, r.tric)} /></td><td><CodeTip value={r.ttpc} meaning={ttpcTip(C, r.ttpc)} /></td>
                   <td>{plainLine(C, r, cth.rows)}<small>{m.title}{m.fromTtpc && ' (from the TTPC; this TRIC is not in the table)'}</small></td><td>{r.qty}</td><td>{r.tric === '1SI' ? '—' : +r.bal}</td>
-                  <td><button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Decode'} line ${r.ser}`} onClick={() => setOpen(isOpen ? null : r.i)}>{isOpen ? 'Hide' : 'Decode'}</button></td>
+                  <td><button type="button" data-tour={r === shown[0] ? 'cth-decode' : undefined} aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Decode'} line ${r.ser}`} onClick={() => setOpen(isOpen ? null : r.i)}>{isOpen ? 'Hide' : 'Decode'}</button></td>
                 </tr>
-                {isOpen && <tr className="cth-open"><td colSpan={8}><LineDetail C={C} r={r} rows={cth.rows} asOf={asOf} /></td></tr>}
+                {isOpen && <tr className="cth-open"><td colSpan={8}><LineDetail C={C} r={r} rows={cth.rows} asOf={asOf} item={cth.item} /></td></tr>}
               </Fragment>;
             })}</tbody>
           </table></div>
@@ -200,6 +307,7 @@ function CthDecoder() {
       </>}
 
       {C && <p className="cth-foot">Code tables: {C.source} (AFH 23-123 Vol 1 Tables 2.4, 2.53, 2.98, 2.105, 2.112; DoD 4100.39-M CIIC table; AFMAN 23-122 freeze codes). A job aid, not an authoritative source: check anything you act on in ILS-S and the current publications.</p>}
+      {C && chainOf != null && cth.rows[chainOf] && <ChainWindow C={C} cth={cth} start={chainOf} onClose={closeChain} />}
     </div>
   );
 }

@@ -95,3 +95,10 @@ test('exposes the audited code families with their source-specific meanings', ()
   expect(rows('baseStatus').find(r => r[0] === 'RW')[1]).toMatch(/delayed local purchase receipts/);
   expect(rows('difmStatus').find(r => r[0] === 'AWP')[1]).toMatch(/one AWP due-out/);
 });
+
+test('shelf-life tables from ILS-S Ch 41 are in the lookup', () => {
+  const rows = id => CATALOG.find(t => t.id === id).rows({ C, I, R });
+  expect(rows('itc').map(r => r[0])).toEqual(['V', 'L', 'M', 'R']);
+  expect(rows('slarCc').find(r => r[0] === 'U')[1]).toMatch(/inside ILS-S only/);
+  expect(rows('slAuth').map(r => r[0])).toEqual(['QSL', 'MQCSS']);
+});
